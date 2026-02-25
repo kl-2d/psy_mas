@@ -8,13 +8,36 @@ document.addEventListener('DOMContentLoaded', () => {
             const targetElement = document.querySelector(targetId);
             if (targetElement) {
                 const headerOffset = 70; // Высота фиксированного меню
-                const elementPosition = targetElement.getBoundingClientRect().top;
-                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - headerOffset;
+                const startPosition = window.scrollY;
+                const distance = targetPosition - startPosition;
+                const duration = 1000; // Длительность анимации прокрутки (1 секунда, для максимальной плавности)
+                let start = null;
 
-                window.scrollTo({
-                    top: offsetPosition,
-                    behavior: "smooth"
-                });
+                // Эффект плавности "Ease-in-out cubic" (мягкий старт и мягкая остановка)
+                const easeInOutCubic = (t, b, c, d) => {
+                    t /= d / 2;
+                    if (t < 1) return c / 2 * t * t * t + b;
+                    t -= 2;
+                    return c / 2 * (t * t * t + 2) + b;
+                };
+
+                const scrollAnimation = (currentTime) => {
+                    if (start === null) start = currentTime;
+                    const timeElapsed = currentTime - start;
+                    const run = easeInOutCubic(timeElapsed, startPosition, distance, duration);
+                    
+                    window.scrollTo(0, run);
+                    
+                    if (timeElapsed < duration) {
+                        requestAnimationFrame(scrollAnimation);
+                    } else {
+                        // Гарантируем точную позицию в конце анимации
+                        window.scrollTo(0, targetPosition);
+                    }
+                };
+
+                requestAnimationFrame(scrollAnimation);
             }
         });
     });
