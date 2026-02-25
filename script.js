@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.textContent = 'Отправка...';
             btn.disabled = true;
 
-            const scriptURL = 'https://script.google.com/macros/s/AKfycbwmxlKPKdaCbxgy5y-wAuz9SAjjK3RpIkg22qvpTpRXRpX1g1jHjCFY86O_pwUEb3I1Mg/exec';
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbzrwKNdED440KFHB7IeNH_Dni91RAwKpL5fKfdiMRYqXY90ngyxVY4n7v8YkitH2cEoJw/exec';
             const formData = new FormData(contactForm);
 
             fetch(scriptURL, { method: 'POST', body: formData })
