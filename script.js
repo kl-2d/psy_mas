@@ -78,10 +78,31 @@ document.addEventListener('DOMContentLoaded', () => {
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            // Здесь в будущем будет интеграция с веб-хуками (Make/Zapier)
-            alert('Спасибо за заявку! Мы свяжемся с вами в ближайшее время.');
-            contactForm.reset();
-            closeModal();
+            
+            const btn = contactForm.querySelector('button[type="submit"]');
+            const originalBtnText = btn.textContent;
+            btn.textContent = 'Отправка...';
+            btn.disabled = true;
+
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbwmxlKPKdaCbxgy5y-wAuz9SAjjK3RpIkg22qvpTpRXRpX1g1jHjCFY86O_pwUEb3I1Mg/exec';
+            const formData = new FormData(contactForm);
+
+            fetch(scriptURL, { method: 'POST', body: formData })
+                .then(response => {
+                    alert('Спасибо за заявку! Мы свяжемся с вами в ближайшее время.');
+                    contactForm.reset();
+                    if (typeof closeModal === 'function') {
+                        closeModal();
+                    }
+                })
+                .catch(error => {
+                    console.error('Ошибка!', error.message);
+                    alert('Произошла ошибка при отправке. Пожалуйста, попробуйте позже.');
+                })
+                .finally(() => {
+                    btn.textContent = originalBtnText;
+                    btn.disabled = false;
+                });
         });
     }
 });
