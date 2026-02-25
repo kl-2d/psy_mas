@@ -1,21 +1,21 @@
 /* Базовые переменные и шрифты */
 :root {
-  --color-bg-light: #faf5f0;
-  --color-bg-card: rgba(255, 255, 255, 0.9);
-  --color-text-dark: #333333;
-  --color-text-muted: #666666;
-  --color-accent: #6b4c5e;
-  --color-accent-hover: #543949;
-  --color-accent-secondary: #d4a373;
-  --color-focus: rgba(107, 76, 94, 0.4);
-  --color-border: rgba(0, 0, 0, 0.08);
+  --color-bg-light: #F7F5F0;
+  --color-bg-card: #ffffff;
+  --color-text-dark: #2C3531;
+  --color-text-muted: #68736E;
+  --color-accent: #5E7A6E;
+  --color-accent-hover: #4A6359;
+  --color-accent-secondary: #D4A373;
+  --color-focus: rgba(94, 122, 110, 0.4);
+  --color-border: rgba(94, 122, 110, 0.15);
 
   --font-heading: "Lora", serif;
-  --font-body: "Inter", sans-serif;
+  --font-body: "Nunito Sans", sans-serif;
 
   --radius-soft: 16px;
   --radius-btn: 8px;
-  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.05);
+  --shadow-soft: 0 4px 20px rgba(94, 122, 110, 0.08);
 
   --transition-smooth: 0.3s ease;
 }
@@ -262,7 +262,7 @@ select:focus-visible {
 
 /* Approach Section */
 #approach {
-  background-color: #f1ebe5;
+  background-color: #EFEBE4;
   padding: 80px 0;
 }
 
@@ -370,7 +370,7 @@ select:focus-visible {
 /* External Platforms Section */
 #external-platforms {
   padding: 80px 0;
-  background-color: #f1ebe5;
+  background-color: #EFEBE4;
 }
 
 .section-subtitle.text-center {
