@@ -1,345 +1,544 @@
 <!doctype html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Анастасия Мацульская — Психолог, гештальт-терапевт</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-    <meta
-      name="description"
-      content="Бережная психологическая поддержка. Анастасия Мацульская — практикующий психолог, гештальт-терапевт. Индивидуальная и парная терапия онлайн и очно в Воронеже."
-    />
-  </head>
-  <body>
-    <header class="header">
-      <div class="container header-container">
-        <div class="logo">Анастасия Мацульская</div>
-        <nav class="nav">
-          <a href="#problems">Кому я могу помочь</a>
-          <a href="#approach">Подход</a>
-          <a href="#about">Обо мне</a>
-          <a href="#pricing">Стоимость</a>
-          <button class="cta-btn small cta-trigger">Записаться</button>
-        </nav>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Анастасия Мацульская — Психолог, гештальт-терапевт</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+
+  <!-- SEO Meta -->
+  <meta name="description"
+    content="Бережная психологическая поддержка. Анастасия Мацульская — практикующий психолог, гештальт-терапевт. Индивидуальная и парная терапия онлайн и очно в Воронеже." />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Анастасия Мацульская — Психолог, гештальт-терапевт" />
+  <meta property="og:description"
+    content="Бережная психологическая поддержка. Индивидуальная и парная терапия онлайн и очно в Воронеже." />
+  <meta property="og:image" content="src/main.jpeg" />
+  <meta property="og:locale" content="ru_RU" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Анастасия Мацульская",
+      "jobTitle": "Психолог, гештальт-терапевт",
+      "description": "Практикующий психолог, гештальт-терапевт. Индивидуальная и парная терапия.",
+      "url": "",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Воронеж",
+        "streetAddress": "ул. Платонова 25 / ул. Ключникова 6"
+      },
+      "knowsAbout": ["Гештальт-терапия", "Психологическое консультирование", "Парная терапия"]
+    }
+    </script>
+</head>
+
+<body>
+  <header class="header">
+    <div class="container header-container">
+      <div class="logo">Анастасия Мацульская</div>
+      <nav class="nav" id="mainNav">
+        <a href="#problems">Кому я могу помочь</a>
+        <a href="#approach">Подход</a>
+        <a href="#about">Обо мне</a>
+        <a href="#pricing">Стоимость</a>
+        <a href="#faq">Вопросы</a>
+        <button class="cta-btn small cta-trigger">Записаться</button>
+      </nav>
+      <button class="burger" id="burgerBtn" aria-label="Открыть меню">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="fade-section">
+      <div class="container hero-container">
+        <div class="hero-content">
+          <h1>
+            Бережная психологическая поддержка. Помогаю найти опору и ясность
+            без давления и советов.
+          </h1>
+          <p class="subtitle">
+            Анастасия Мацульская — практикующий психолог, гештальт-терапевт.
+            Индивидуальная и парная терапия онлайн и очно в Воронеже.
+          </p>
+          <div class="hero-actions">
+            <button class="cta-btn cta-trigger">
+              Записаться на консультацию
+            </button>
+            <span class="trust-trigger">Первая 20-минутная консультация —
+              <strong>бесплатно</strong></span>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="src/main.jpeg" alt="Анастасия Мацульская — психолог, гештальт-терапевт" class="hero-photo"
+            loading="lazy" />
+        </div>
       </div>
-    </header>
+    </section>
 
-    <main>
-      <section id="hero" class="fade-section">
-        <div class="container hero-container">
-          <div class="hero-content">
-            <h1>
-              Бережная психологическая поддержка. Помогаю найти опору и ясность
-              без давления и советов.
-            </h1>
-            <p class="subtitle">
-              Анастасия Мацульская — практикующий психолог, гештальт-терапевт.
-              Индивидуальная и парная терапия онлайн и очно в Воронеже.
-            </p>
-            <div class="hero-actions">
-              <button class="cta-btn cta-trigger">
-                Договориться о встрече
-              </button>
-              <span class="trust-trigger"
-                >Первая 20-минутная консультация —
-                <strong>бесплатно</strong></span
-              >
-            </div>
+    <section id="problems" class="fade-section">
+      <div class="container">
+        <h2>Возможно, сейчас вы чувствуете...</h2>
+        <div class="grid-container">
+          <div class="card">
+            <span class="card-icon">😰</span>
+            <h3>Тревожность и страхи</h3>
+            <p>Внутреннее напряжение, мешающее жить полноценно и спокойно.</p>
           </div>
-          <div class="hero-image">
-            <img
-              src="src/main.jpeg"
-              alt="Анастасия Мацульская"
-              class="hero-photo"
-            />
+          <div class="card">
+            <span class="card-icon">🪞</span>
+            <h3>Проблемы с самооценкой</h3>
+            <p>
+              Обесценивание себя, неуверенность и зависимость от чужого
+              мнения.
+            </p>
+          </div>
+          <div class="card">
+            <span class="card-icon">💔</span>
+            <h3>Токсичные отношения</h3>
+            <p>
+              Абьюз, созависимость, сложность в установлении личных границ.
+            </p>
+          </div>
+          <div class="card">
+            <span class="card-icon">🔥</span>
+            <h3>Эмоциональное выгорание</h3>
+            <p>Потеря сил, хроническая усталость и отсутствие радости.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">🍽️</span>
+            <h3>Расстройства пищевого поведения (РПП)</h3>
+            <p>Сложные отношения с едой и собственным телом.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">😶</span>
+            <h3>Подавленные эмоции</h3>
+            <p>Гнев, вина, сильная обида и кризис смыслов.</p>
           </div>
         </div>
-      </section>
+        <div class="empathy-block">
+          <p>
+            <em>Я не тороплю — мы двигаемся в твоём темпе. Я знаю, как бывает
+              тяжело, и умею быть рядом.</em>
+          </p>
+        </div>
+      </div>
+    </section>
 
-      <section id="problems" class="fade-section">
-        <div class="container">
-          <h2>Возможно, сейчас вы чувствуете...</h2>
-          <div class="grid-container">
-            <div class="card">
-              <h3>Тревожность и страхи</h3>
-              <p>Внутреннее напряжение, мешающее жить полноценно и спокойно.</p>
-            </div>
-            <div class="card">
-              <h3>Проблемы с самооценкой</h3>
+    <section id="approach" class="fade-section">
+      <div class="container">
+        <div class="approach-content">
+          <h2>Мой подход к работе</h2>
+          <blockquote class="philosophy-quote">
+            «Психолог — это не тот, кто говорит, как правильно. Это тот, кто
+            идёт рядом, когда ты выбираешь идти к себе.»
+          </blockquote>
+
+          <div class="approach-grid">
+            <div class="approach-item">
+              <span class="approach-icon">🤝</span>
+              <h3>Гештальт-подход</h3>
               <p>
-                Обесценивание себя, неуверенность и зависимость от чужого
-                мнения.
+                Опираюсь на недирективность. Здесь не будет давления, спешки и
+                универсальных советов формата «как надо».
               </p>
             </div>
-            <div class="card">
-              <h3>Токсичные отношения</h3>
+            <div class="approach-item">
+              <span class="approach-icon">🌱</span>
+              <h3>Принятие без условий</h3>
               <p>
-                Абьюз, созависимость, сложность в установлении личных границ.
+                Терапия — это не линейный процесс. Бывают шаги назад, бывает
+                сопротивление. Это абсолютно нормально.
               </p>
             </div>
-            <div class="card">
-              <h3>Эмоциональное выгорание</h3>
-              <p>Потеря сил, хроническая усталость и отсутствие радости.</p>
+            <div class="approach-item">
+              <span class="approach-icon">🃏</span>
+              <h3>Метафорические карты (МАК)</h3>
+              <p>
+                Безопасный проективный инструмент, помогающий бережно обходить
+                психологические защиты и находить слова там, где они теряются.
+              </p>
             </div>
-            <div class="card">
-              <h3>Расстройства пищевого поведения (РПП)</h3>
-              <p>Сложные отношения с едой и собственным телом.</p>
-            </div>
-            <div class="card">
-              <h3>Подавленные эмоции</h3>
-              <p>Гнев, вина, сильная обида и кризис смыслов.</p>
-            </div>
-          </div>
-          <div class="empathy-block">
-            <p>
-              <em
-                >Я не тороплю — мы двигаемся в твоём темпе. Я знаю, как бывает
-                тяжело, и умею быть рядом.</em
-              >
-            </p>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="approach" class="fade-section">
-        <div class="container">
-          <div class="approach-content">
-            <h2>Мой подход к работе</h2>
-            <blockquote class="philosophy-quote">
-              «Психолог — это не тот, кто говорит, как правильно. Это тот, кто
-              идёт рядом, когда ты выбираешь идти к себе.»
-            </blockquote>
-            <p>
-              В своей работе я опираюсь на гештальт-подход и недирективность.
-              Это значит, что здесь не будет давления, спешки и универсальных
-              советов формата «как надо».
-            </p>
-            <p>
-              Терапия — это не линейный процесс. Бывают шаги назад, бывает
-              сопротивление. Это абсолютно нормально. Я обеспечиваю радикальное
-              принятие и совместное исследование вашего внутреннего мира. Также
-              я использую метафорические ассоциативные карты (МАК) как
-              безопасный проективный инструмент, помогающий бережно обходить
-              психологические защиты и находить слова там, где они теряются.
-            </p>
-          </div>
-        </div>
-      </section>
+    <section id="about" class="fade-section">
+      <div class="container about-container">
+        <div class="about-text">
+          <h2>Обо мне и моей квалификации</h2>
+          <ul>
+            <li>
+              <strong>Дипломированный психолог-консультант</strong> (Институт
+              прикладной психологии в социальной сфере).
+            </li>
+            <li>
+              <strong>Гештальт-терапевт в процессе обучения</strong>
+              (Московский Гештальт Институт).
+            </li>
+            <li>
+              <strong>Опыт практической работы:</strong> более 4 лет. Более
+              230 успешно завершенных обращений.
+            </li>
+          </ul>
 
-      <section id="about" class="fade-section">
-        <div class="container about-container">
-          <div class="about-text">
-            <h2>Обо мне и моей квалификации</h2>
+          <div class="restrictions">
+            <h3>Границы моей компетенции</h3>
+            <p>
+              Создание безопасного пространства требует честности. Я не
+              работаю с:
+            </p>
             <ul>
               <li>
-                <strong>Дипломированный психолог-консультант</strong> (Институт
-                прикладной психологии в социальной сфере).
+                Детьми младше 14 лет (работаю со взрослыми и подростками от 14
+                лет).
               </li>
-              <li>
-                <strong>Гештальт-терапевт в процессе обучения</strong>
-                (Московский Гештальт Институт).
-              </li>
-              <li>
-                <strong>Опыт практической работы:</strong> более 4 лет. Более
-                230 успешно завершенных обращений.
-              </li>
+              <li>Химическими и нехимическими зависимостями.</li>
+              <li>Тяжелыми психиатрическими диагнозами.</li>
             </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <div class="restrictions">
-              <h3>Границы моей компетенции</h3>
-              <p>
-                Создание безопасного пространства требует честности. Я не
-                работаю с:
-              </p>
-              <ul>
-                <li>
-                  Детьми младше 14 лет (работаю со взрослыми и подростками от 14
-                  лет).
-                </li>
-                <li>Химическими и нехимическими зависимостями.</li>
-                <li>Тяжелыми психиатрическими диагнозами.</li>
-              </ul>
+    <section id="pricing" class="fade-section">
+      <div class="container">
+        <h2>Форматы работы и стоимость</h2>
+        <div class="grid-container">
+          <div class="pricing-card accent-card">
+            <div class="price-badge">Рекомендую начать</div>
+            <div class="price-header">
+              <h3>Ознакомительная сессия</h3>
+              <span class="price">Бесплатно</span>
+            </div>
+            <p class="format">Онлайн (аудио/видео/чат) • 20 мин</p>
+            <p>Прояснение запроса, знакомство, оценка совместимости.</p>
+            <button class="cta-btn small cta-trigger">Записаться</button>
+          </div>
+          <div class="pricing-card">
+            <div class="price-header">
+              <h3>Индивидуальная онлайн-консультация</h3>
+              <span class="price">2 400 ₽</span>
+            </div>
+            <p class="format">Онлайн (аудио/видео) • 55 мин</p>
+            <p>
+              <em>(Включена скидка 600 руб. от базовой цены для
+                онлайн-формата)</em>
+            </p>
+            <button class="cta-btn small outline cta-trigger">
+              Записаться
+            </button>
+          </div>
+          <div class="pricing-card">
+            <div class="price-header">
+              <h3>Индивидуальный личный приём</h3>
+              <span class="price">3 000 ₽</span>
+            </div>
+            <p class="format">Очно (Воронеж) • 55 мин</p>
+            <p>
+              Ул. Платонова 25 / ул. Ключникова 6. Безопасное пространство.
+            </p>
+            <button class="cta-btn small outline cta-trigger">
+              Записаться
+            </button>
+          </div>
+          <div class="pricing-card">
+            <div class="price-header">
+              <h3>Парная консультация</h3>
+              <span class="price">4 500 ₽</span>
+            </div>
+            <p class="format">Онлайн (видео) • 60 мин</p>
+            <p>Работа с парами, находящимися в кризисе или конфликте.</p>
+            <button class="cta-btn small outline cta-trigger">
+              Записаться
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="fade-section">
+      <div class="container">
+        <h2>Отзывы клиентов</h2>
+        <p class="section-subtitle text-center">
+          Реальные истории людей, которым удалось найти в себе опору
+        </p>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">
+              «Анастасия помогла мне увидеть то, что я прятала от себя годами.
+              Без давления, без осуждения — просто была рядом. Впервые
+              чувствую, что имею право на свои чувства.»
+            </p>
+            <div class="testimonial-author">
+              <span class="author-name">Анна, 32 года</span>
+              <span class="author-source">B17.ru</span>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">
+              «Пришла с запросом по тревожности. Через несколько сессий стала
+              понимать, откуда она берётся. Не скажу, что тревога исчезла, но
+              я научилась с ней жить и замечать её.»
+            </p>
+            <div class="testimonial-author">
+              <span class="author-name">Екатерина, 28 лет</span>
+              <span class="author-source">Psy-Chat</span>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">
+              «Работа с МАК-картами оказалась удивительно точной. Анастасия —
+              чуткий специалист, который умеет слышать. Рекомендую всем, кто
+              ищет бережного терапевта.»
+            </p>
+            <div class="testimonial-author">
+              <span class="author-name">Мария, 35 лет</span>
+              <span class="author-source">Profi.ru</span>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="pricing" class="fade-section">
-        <div class="container">
-          <h2>Форматы работы и стоимость</h2>
-          <div class="grid-container">
-            <div class="pricing-card accent-card">
-              <div class="price-header">
-                <h3>Ознакомительная сессия</h3>
-                <span class="price">Бесплатно</span>
-              </div>
-              <p class="format">Онлайн (аудио/видео/чат) • 20 мин</p>
-              <p>Прояснение запроса, знакомство, оценка совместимости.</p>
-              <button class="cta-btn small cta-trigger">Записаться</button>
-            </div>
-            <div class="pricing-card">
-              <div class="price-header">
-                <h3>Индивидуальная онлайн-консультация</h3>
-                <span class="price">2 400 ₽</span>
-              </div>
-              <p class="format">Онлайн (аудио/видео) • 55 мин</p>
+    <section id="faq" class="fade-section">
+      <div class="container">
+        <h2>Частые вопросы</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Как проходит первая встреча?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
               <p>
-                <em
-                  >(Включена скидка 600 руб. от базовой цены для
-                  онлайн-формата)</em
-                >
+                Первая 20-минутная ознакомительная сессия бесплатна. Мы
+                знакомимся, вы рассказываете, что привело вас, а я помогаю
+                сформулировать запрос. Это возможность понять, комфортно ли вам
+                со мной, и подходит ли мой подход. Никаких обязательств.
               </p>
-              <button class="cta-btn small outline cta-trigger">
-                Записаться
-              </button>
             </div>
-            <div class="pricing-card">
-              <div class="price-header">
-                <h3>Индивидуальный личный приём</h3>
-                <span class="price">3 000 ₽</span>
-              </div>
-              <p class="format">Очно (Воронеж) • 55 мин</p>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Сколько сессий обычно нужно?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
               <p>
-                Ул. Платонова 25 / ул. Ключникова 6. Безопасное пространство.
+                Это зависит от вашего запроса. Иногда достаточно 5–8 встреч для
+                работы с конкретной ситуацией. Глубинная терапия может
+                потребовать больше времени. Мы обсуждаем это вместе и двигаемся
+                в вашем темпе.
               </p>
-              <button class="cta-btn small outline cta-trigger">
-                Записаться
-              </button>
             </div>
-            <div class="pricing-card">
-              <div class="price-header">
-                <h3>Парная консультация</h3>
-                <span class="price">4 500 ₽</span>
-              </div>
-              <p class="format">Онлайн (видео) • 60 мин</p>
-              <p>Работа с парами, находящимися в кризисе или конфликте.</p>
-              <button class="cta-btn small outline cta-trigger">
-                Записаться
-              </button>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Онлайн-терапия так же эффективна, как очная?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Да, многочисленные исследования подтверждают эффективность
+                онлайн-терапии. Главное — это безопасное пространство и
+                доверительный контакт, которые можно создать и через экран.
+                Многие мои клиенты предпочитают именно этот формат.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Что такое гештальт-терапия?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Гештальт-терапия — это направление психотерапии, которое
+                фокусируется на осознавании «здесь и сейчас». Мы исследуем
+                ваши чувства, потребности и паттерны поведения, чтобы вы могли
+                делать более осознанные выборы в жизни. Это не про советы, а
+                про совместное исследование.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Можно ли отменить или перенести сессию?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Да, я прошу предупреждать не менее чем за 24 часа. В случае
+                позднего отказа или неявки сессия считается проведённой. Это
+                стандартная практика, которая помогает ценить и ваше, и моё
+                время.
+              </p>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="external-platforms" class="fade-section">
-        <div class="container">
-          <h2>Профили на профессиональных ресурсах</h2>
-          <p class="section-subtitle text-center">
-            Вы можете подробнее ознакомиться с моей анкетой и почитать
-            подтвержденные отзывы на проверенных площадках для психологов
+    <section id="external-platforms" class="fade-section">
+      <div class="container">
+        <h2>Профили на профессиональных ресурсах</h2>
+        <p class="section-subtitle text-center">
+          Вы можете подробнее ознакомиться с моей анкетой и почитать
+          подтвержденные отзывы на проверенных площадках для психологов
+        </p>
+
+        <div class="platforms-grid">
+          <a href="https://www.b17.ru/maculskaya/" target="_blank" rel="noopener noreferrer" class="platform-card">
+            <div class="platform-name">B17.ru</div>
+            <span class="platform-link">Смотреть анкету →</span>
+          </a>
+
+          <a href="https://psy-chat.ru/therapist/anastasija-maculskaja" target="_blank" rel="noopener noreferrer"
+            class="platform-card">
+            <div class="platform-name">Psy-Chat</div>
+            <span class="platform-link">Смотреть анкету →</span>
+          </a>
+
+          <a href="https://profi.ru/profile/MatsulskayaAV2/" target="_blank" rel="noopener noreferrer"
+            class="platform-card">
+            <div class="platform-name">Profi.ru</div>
+            <span class="platform-link">Смотреть анкету →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA секция перед footer -->
+    <section id="final-cta" class="fade-section">
+      <div class="container">
+        <div class="final-cta-content">
+          <h2>Готовы сделать первый шаг?</h2>
+          <p>
+            Начните с бесплатной 20-минутной ознакомительной сессии. Никаких
+            обязательств — просто возможность познакомиться и понять, подходит
+            ли вам мой подход.
           </p>
-
-          <div class="platforms-grid">
-            <a
-              href="https://www.b17.ru/maculskaya/"
-              target="_blank"
-              class="platform-card"
-            >
-              <div class="platform-name">B17.ru</div>
-              <span class="platform-link">Смотреть анкету →</span>
-            </a>
-
-            <a
-              href="https://psy-chat.ru/therapist/anastasija-maculskaja"
-              target="_blank"
-              class="platform-card"
-            >
-              <div class="platform-name">Psy-Chat</div>
-              <span class="platform-link">Смотреть анкету →</span>
-            </a>
-
-            <a
-              href="https://profi.ru/profile/MatsulskayaAV2/"
-              target="_blank"
-              class="platform-card"
-            >
-              <div class="platform-name">Profi.ru</div>
-              <span class="platform-link">Смотреть анкету →</span>
-            </a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <div class="container footer-container">
-        <div class="footer-info">
-          <h3>Анастасия Мацульская</h3>
-          <p>Бережная психологическая поддержка</p>
-        </div>
-        <div class="footer-contacts">
-          <h4>Контакты</h4>
-          <a href="#" class="social-link">Telegram</a>
-          <a href="#" class="social-link">WhatsApp</a>
-          <p>Воронеж, ул. Платонова 25 / ул. Ключникова 6</p>
+          <button class="cta-btn cta-trigger">
+            Записаться на бесплатную сессию
+          </button>
         </div>
       </div>
-      <div class="container copyright">
-        <p>
-          &copy; 2025 Анастасия Мацульская. Все права защищены. Обращение к
-          специалисту не является медицинской услугой.
-        </p>
-      </div>
-    </footer>
+    </section>
+  </main>
 
-    <!-- Модальное окно для записи -->
-    <div class="modal-overlay" id="modalOverlay">
-      <div class="modal">
-        <button class="modal-close" id="modalClose">&times;</button>
-        <h2>Запись на консультацию</h2>
-        <p>
-          Оставьте свои контакты, и мы свяжемся с вами для подбора удобного
-          времени.
-        </p>
-        <form id="contactForm">
-          <div class="form-group">
-            <label for="name">Ваше имя</label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              required
-              placeholder="Имя"
-            />
-          </div>
-          <div class="form-group">
-            <label for="contact">Telegram или номер телефона</label>
-            <input
-              type="text"
-              id="contact"
-              name="contact"
-              required
-              placeholder="@username или +7..."
-            />
-          </div>
-          <div class="form-group">
-            <label for="service">Интересующий формат</label>
-            <select id="service" name="service">
-              <option value="Ознакомительная сессия (бесплатно)">
-                Ознакомительная сессия (бесплатно)
-              </option>
-              <option value="Онлайн-консультация (2 400 руб.)">
-                Онлайн-консультация (2 400 руб.)
-              </option>
-              <option value="Очный приём в Воронеже (3 000 руб.)">
-                Очный приём в Воронеже (3 000 руб.)
-              </option>
-              <option value="Парная консультация (4 500 руб.)">
-                Парная консультация (4 500 руб.)
-              </option>
-            </select>
-          </div>
-          <button type="submit" class="cta-btn w-100">Отправить заявку</button>
-        </form>
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-info">
+        <h3>Анастасия Мацульская</h3>
+        <p>Бережная психологическая поддержка</p>
+      </div>
+      <div class="footer-contacts">
+        <h4>Контакты</h4>
+        <a href="#" class="social-link" aria-label="Telegram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+          </svg>
+          Telegram
+        </a>
+        <a href="#" class="social-link" aria-label="WhatsApp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg>
+          WhatsApp
+        </a>
+        <p>Воронеж, ул. Платонова 25 / ул. Ключникова 6</p>
       </div>
     </div>
+    <div class="container copyright">
+      <p>
+        &copy; <span id="currentYear"></span> Анастасия Мацульская. Все права защищены. Обращение к
+        специалисту не является медицинской услугой.
+      </p>
+    </div>
+  </footer>
 
-    <script src="script.js"></script>
-  </body>
+  <!-- Модальное окно для записи -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <h2>Запись на консультацию</h2>
+      <p>
+        Оставьте свои контакты, и мы свяжемся с вами для подбора удобного
+        времени.
+      </p>
+      <form id="contactForm">
+        <div class="form-group">
+          <label for="name">Ваше имя</label>
+          <input type="text" id="name" name="name" required placeholder="Имя" />
+        </div>
+        <div class="form-group">
+          <label for="contact">Telegram или номер телефона</label>
+          <input type="text" id="contact" name="contact" required placeholder="@username или +7..." />
+        </div>
+        <div class="form-group">
+          <label for="service">Интересующий формат</label>
+          <select id="service" name="service">
+            <option value="Ознакомительная сессия (бесплатно)">
+              Ознакомительная сессия (бесплатно)
+            </option>
+            <option value="Онлайн-консультация (2 400 руб.)">
+              Онлайн-консультация (2 400 руб.)
+            </option>
+            <option value="Очный приём в Воронеже (3 000 руб.)">
+              Очный приём в Воронеже (3 000 руб.)
+            </option>
+            <option value="Парная консультация (4 500 руб.)">
+              Парная консультация (4 500 руб.)
+            </option>
+          </select>
+        </div>
+        <button type="submit" class="cta-btn w-100">Отправить заявку</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast уведомление -->
+  <div class="toast" id="toast">
+    <div class="toast-content">
+      <span class="toast-icon">✓</span>
+      <span class="toast-message">Заявка отправлена! Мы свяжемся с вами в ближайшее время.</span>
+    </div>
+  </div>
+
+  <!-- Кнопка наверх -->
+  <button class="scroll-top" id="scrollTopBtn" aria-label="Наверх">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+      stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+
 </html>

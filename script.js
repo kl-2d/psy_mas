@@ -7,14 +7,13 @@ document.addEventListener('DOMContentLoaded', () => {
             if (targetId === '#') return;
             const targetElement = document.querySelector(targetId);
             if (targetElement) {
-                const headerOffset = 70; // Высота фиксированного меню
+                const headerOffset = 70;
                 const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - headerOffset;
                 const startPosition = window.scrollY;
                 const distance = targetPosition - startPosition;
-                const duration = 1000; // Длительность анимации прокрутки (1 секунда, для максимальной плавности)
+                const duration = 1000;
                 let start = null;
 
-                // Эффект плавности "Ease-in-out cubic" (мягкий старт и мягкая остановка)
                 const easeInOutCubic = (t, b, c, d) => {
                     t /= d / 2;
                     if (t < 1) return c / 2 * t * t * t + b;
@@ -26,37 +25,37 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (start === null) start = currentTime;
                     const timeElapsed = currentTime - start;
                     const run = easeInOutCubic(timeElapsed, startPosition, distance, duration);
-                    
+
                     window.scrollTo(0, run);
-                    
+
                     if (timeElapsed < duration) {
                         requestAnimationFrame(scrollAnimation);
                     } else {
-                        // Гарантируем точную позицию в конце анимации
                         window.scrollTo(0, targetPosition);
                     }
                 };
 
                 requestAnimationFrame(scrollAnimation);
+
+                // Закрыть мобильное меню при клике на ссылку
+                closeMobileMenu();
             }
         });
     });
 
     // 2. Intersection Observer для анимации появления (fade-in)
     const fadeSections = document.querySelectorAll('.fade-section');
-    
+
     const observerOptions = {
         root: null,
         rootMargin: '0px',
         threshold: 0.1
     };
 
-    const sectionObserver = new IntersectionObserver((entries, observer) => {
+    const sectionObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('is-visible');
-                // Можно отключить наблюдение, если анимация нужна только один раз:
-                // observer.unobserve(entry.target);
             }
         });
     }, observerOptions);
@@ -65,19 +64,53 @@ document.addEventListener('DOMContentLoaded', () => {
         sectionObserver.observe(section);
     });
 
-    // 3. Логика модального окна
+    // 3. Бургер-меню
+    const burgerBtn = document.getElementById('burgerBtn');
+    const mainNav = document.getElementById('mainNav');
+
+    // Создаём оверлей для мобильного меню
+    const mobileOverlay = document.createElement('div');
+    mobileOverlay.classList.add('mobile-overlay');
+    document.body.appendChild(mobileOverlay);
+
+    const openMobileMenu = () => {
+        burgerBtn.classList.add('is-active');
+        mainNav.classList.add('is-open');
+        mobileOverlay.classList.add('is-visible');
+        document.body.style.overflow = 'hidden';
+    };
+
+    const closeMobileMenu = () => {
+        burgerBtn.classList.remove('is-active');
+        mainNav.classList.remove('is-open');
+        mobileOverlay.classList.remove('is-visible');
+        document.body.style.overflow = '';
+    };
+
+    burgerBtn.addEventListener('click', () => {
+        if (mainNav.classList.contains('is-open')) {
+            closeMobileMenu();
+        } else {
+            openMobileMenu();
+        }
+    });
+
+    mobileOverlay.addEventListener('click', closeMobileMenu);
+
+    // 4. Логика модального окна
     const modalOverlay = document.getElementById('modalOverlay');
     const modalClose = document.getElementById('modalClose');
     const ctaTriggers = document.querySelectorAll('.cta-trigger');
 
     const openModal = () => {
+        closeMobileMenu();
         modalOverlay.classList.add('is-open');
-        document.body.style.overflow = 'hidden'; // Блокировка прокрутки body
+        document.body.style.overflow = 'hidden';
     };
 
     const closeModal = () => {
         modalOverlay.classList.remove('is-open');
-        document.body.style.overflow = ''; // Разблокировка прокрутки
+        document.body.style.overflow = '';
     };
 
     ctaTriggers.forEach(btn => {
@@ -96,12 +129,34 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Обработка отправки формы
+    // Закрытие по Escape
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeModal();
+            closeMobileMenu();
+        }
+    });
+
+    // 5. Toast-уведомление (вместо alert)
+    const toast = document.getElementById('toast');
+
+    const showToast = (message) => {
+        if (message) {
+            const toastMsg = toast.querySelector('.toast-message');
+            if (toastMsg) toastMsg.textContent = message;
+        }
+        toast.classList.add('is-visible');
+        setTimeout(() => {
+            toast.classList.remove('is-visible');
+        }, 4000);
+    };
+
+    // 6. Обработка отправки формы
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            
+
             const btn = contactForm.querySelector('button[type="submit"]');
             const originalBtnText = btn.textContent;
             btn.textContent = 'Отправка...';
@@ -111,21 +166,72 @@ document.addEventListener('DOMContentLoaded', () => {
             const formData = new FormData(contactForm);
 
             fetch(scriptURL, { method: 'POST', body: formData })
-                .then(response => {
-                    alert('Спасибо за заявку! Мы свяжемся с вами в ближайшее время.');
+                .then(() => {
+                    showToast('Спасибо за заявку! Мы свяжемся с вами в ближайшее время.');
                     contactForm.reset();
-                    if (typeof closeModal === 'function') {
-                        closeModal();
-                    }
+                    closeModal();
                 })
                 .catch(error => {
                     console.error('Ошибка!', error.message);
-                    alert('Произошла ошибка при отправке. Пожалуйста, попробуйте позже.');
+                    showToast('Произошла ошибка при отправке. Попробуйте позже.');
                 })
                 .finally(() => {
                     btn.textContent = originalBtnText;
                     btn.disabled = false;
                 });
         });
+    }
+
+    // 7. FAQ аккордеон
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        question.addEventListener('click', () => {
+            const isOpen = item.classList.contains('is-open');
+
+            // Закрыть все остальные
+            faqItems.forEach(other => other.classList.remove('is-open'));
+
+            // Переключить текущий
+            if (!isOpen) {
+                item.classList.add('is-open');
+            }
+        });
+    });
+
+    // 8. Кнопка «Наверх»
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 500) {
+            scrollTopBtn.classList.add('is-visible');
+        } else {
+            scrollTopBtn.classList.remove('is-visible');
+        }
+    }, { passive: true });
+
+    scrollTopBtn.addEventListener('click', () => {
+        const startPosition = window.scrollY;
+        const duration = 800;
+        let start = null;
+
+        const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+
+        const scrollUp = (currentTime) => {
+            if (start === null) start = currentTime;
+            const progress = Math.min((currentTime - start) / duration, 1);
+            window.scrollTo(0, startPosition * (1 - easeOut(progress)));
+            if (progress < 1) {
+                requestAnimationFrame(scrollUp);
+            }
+        };
+
+        requestAnimationFrame(scrollUp);
+    });
+
+    // 9. Динамический год в копирайте
+    const yearEl = document.getElementById('currentYear');
+    if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
     }
 });
