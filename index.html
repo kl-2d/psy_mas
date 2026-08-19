@@ -18,6 +18,8 @@
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='36' fill='none' stroke='%2335544A' stroke-width='14' stroke-linecap='round' stroke-dasharray='196 40' transform='rotate(-60 50 50)'/></svg>" />
 
+  <link rel="apple-touch-icon" href="src/apple-touch-icon.png" />
+
   <!-- Canonical URL -->
   <link rel="canonical" href="https://matsulskaya.ru/" />
 
@@ -722,9 +724,9 @@
 
   <!-- Модальное окно для записи -->
   <div class="modal-overlay" id="modalOverlay">
-    <div class="modal">
-      <button class="modal-close" id="modalClose">&times;</button>
-      <h2>Запись на консультацию</h2>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Закрыть">&times;</button>
+      <h2 id="modalTitle">Запись на консультацию</h2>
       <p>
         Самый быстрый способ — написать напрямую в Telegram. Отвечаю лично.
       </p>
