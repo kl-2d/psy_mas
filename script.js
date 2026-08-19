@@ -1,4 +1,42 @@
+// Yandex.Metrika counter id; null = analytics fully disabled (no requests made).
+// TODO(kostya): create a counter at metrika.yandex.ru and put its id here.
+const METRIKA_ID = null;
+
+// Injects the standard Metrika loader only when a counter id is configured.
+const initMetrika = () => {
+    if (!METRIKA_ID) return;
+    (function (m, e, t, r, i, k, a) {
+        m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
+        m[i].l = 1 * new Date();
+        k = e.createElement(t); a = e.getElementsByTagName(t)[0];
+        k.async = 1; k.src = r; a.parentNode.insertBefore(k, a);
+    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
+    // Form has no free-text fields, so webvisor exposure is limited to masked inputs.
+    ym(METRIKA_ID, 'init', {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: true
+    });
+};
+
+const trackGoal = (goal) => {
+    if (METRIKA_ID && typeof window.ym === 'function') {
+        window.ym(METRIKA_ID, 'reachGoal', goal);
+    }
+};
+
 document.addEventListener('DOMContentLoaded', () => {
+    initMetrika();
+
+    // Conversion goals on existing DOM hooks (no-ops until METRIKA_ID is set)
+    document.querySelectorAll('.cta-trigger').forEach(el =>
+        el.addEventListener('click', () => trackGoal('cta_click')));
+    document.querySelectorAll('a[href*="t.me/"]').forEach(el =>
+        el.addEventListener('click', () => trackGoal('tg_click')));
+    document.querySelectorAll('.platform-card').forEach(el =>
+        el.addEventListener('click', () => trackGoal('platform_click')));
+
     // 1. Плавная прокрутка для якорных ссылок
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
@@ -169,6 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 .then((response) => {
                     // fetch resolves on 404/500 too — must check status, otherwise leads are lost silently
                     if (!response.ok) throw new Error('HTTP ' + response.status);
+                    trackGoal('form_submit');
                     showToast('Спасибо за заявку! Мы свяжемся с вами в ближайшее время.');
                     contactForm.reset();
                     closeModal();

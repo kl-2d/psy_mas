@@ -111,6 +111,29 @@
     }
   </script>
 
+  <!-- Structured Data: Person (entity authority for Yandex/Google rich snippets) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Анастасия Мацульская",
+      "jobTitle": "Психолог, гештальт-терапевт",
+      "url": "https://matsulskaya.ru/",
+      "image": "https://matsulskaya.ru/src/main.jpeg",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Воронеж",
+        "addressCountry": "RU"
+      },
+      "sameAs": [
+        "https://t.me/Nastypsy",
+        "https://www.b17.ru/maculskaya/",
+        "https://psy-chat.ru/therapist/anastasija-maculskaja",
+        "https://profi.ru/profile/MatsulskayaAV2/"
+      ]
+    }
+  </script>
+
   <!-- Structured Data: FAQPage (для расширенных сниппетов в Google) -->
   <script type="application/ld+json">
     {
@@ -580,13 +603,20 @@
           </svg>
           Telegram
         </a>
-        <p>Воронеж, ул. Платонова 25 / ул. Ключникова 6</p>
+        <p>
+          <a href="https://yandex.ru/maps/?text=Воронеж%2C%20ул.%20Платонова%2025" target="_blank"
+            rel="noopener noreferrer">Воронеж, ул. Платонова 25</a>
+          /
+          <a href="https://yandex.ru/maps/?text=Воронеж%2C%20ул.%20Ключникова%206" target="_blank"
+            rel="noopener noreferrer">ул. Ключникова 6</a>
+        </p>
       </div>
     </div>
     <div class="container copyright">
       <p>
         &copy; <span id="currentYear"></span> Анастасия Мацульская. Все права защищены. Обращение к
         специалисту не является медицинской услугой.
+        <a href="privacy.html" class="privacy-link">Политика обработки персональных данных</a>
       </p>
     </div>
   </footer>
@@ -625,6 +655,13 @@
               Парная консультация (4 500 руб.)
             </option>
           </select>
+        </div>
+        <div class="form-group consent-group">
+          <label class="consent-label">
+            <input type="checkbox" id="consent" name="consent" required />
+            <span>Согласен(а) на <a href="privacy.html" target="_blank" rel="noopener">обработку
+                персональных данных</a></span>
+          </label>
         </div>
         <button type="submit" class="cta-btn w-100">Отправить заявку</button>
       </form>
