@@ -166,14 +166,16 @@ document.addEventListener('DOMContentLoaded', () => {
             const formData = new FormData(contactForm);
 
             fetch(scriptURL, { method: 'POST', body: formData })
-                .then(() => {
+                .then((response) => {
+                    // fetch resolves on 404/500 too — must check status, otherwise leads are lost silently
+                    if (!response.ok) throw new Error('HTTP ' + response.status);
                     showToast('Спасибо за заявку! Мы свяжемся с вами в ближайшее время.');
                     contactForm.reset();
                     closeModal();
                 })
                 .catch(error => {
                     console.error('Ошибка!', error.message);
-                    showToast('Произошла ошибка при отправке. Попробуйте позже.');
+                    showToast('Не получилось отправить заявку. Напишите, пожалуйста, напрямую в Telegram: @Nastypsy');
                 })
                 .finally(() => {
                     btn.textContent = originalBtnText;

@@ -518,6 +518,14 @@ select:focus-visible {
   flex-shrink: 0;
 }
 
+/* old (base) price shown struck-through next to the site-visitor price */
+.price-old {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  font-weight: normal;
+  margin-right: 0.35rem;
+}
+
 .format {
   font-size: 0.9rem;
   color: var(--color-text-muted);
@@ -848,6 +856,19 @@ select:focus-visible {
   font-size: 2rem;
   cursor: pointer;
   color: var(--color-text-muted);
+}
+
+/* direct-contact fallback under the form — Telegram is the reliable channel */
+.modal-alt {
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.modal-alt a {
+  color: var(--color-accent);
+  font-weight: 600;
 }
 
 .form-group {
