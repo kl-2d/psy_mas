@@ -34,6 +34,8 @@ document.addEventListener('DOMContentLoaded', () => {
         el.addEventListener('click', () => trackGoal('cta_click')));
     document.querySelectorAll('a[href*="t.me/"]').forEach(el =>
         el.addEventListener('click', () => trackGoal('tg_click')));
+    document.querySelectorAll('a[href*="vk.com/"]').forEach(el =>
+        el.addEventListener('click', () => trackGoal('vk_click')));
     document.querySelectorAll('.platform-card').forEach(el =>
         el.addEventListener('click', () => trackGoal('platform_click')));
 
