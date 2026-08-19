@@ -1037,16 +1037,35 @@ section {
   flex-shrink: 0;
 }
 
-/* direct-contact fallback under the form — Telegram is the reliable channel */
-.modal-alt {
-  margin-top: 1.25rem;
-  font-size: 0.9rem;
-  color: var(--muted);
+/* Telegram is the primary booking path while the form backend is being restored */
+.tg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
   text-align: center;
+  color: #fff;
 }
 
-.modal-alt a {
-  font-weight: 600;
+.tg-btn:hover {
+  color: #fff;
+}
+
+.modal-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 1.4rem 0 1.25rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.modal-divider::before,
+.modal-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--border);
 }
 
 /* ---------- toast ---------- */
