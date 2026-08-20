@@ -1104,7 +1104,27 @@ section {
   font-weight: 600;
 }
 
+.form-privacy-note {
+  margin-top: 0.9rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.optional-mark {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 74px;
+  font-family: var(--font-body);
+}
+
 .form-group input,
+.form-group textarea,
 .form-group select {
   width: 100%;
   font-family: var(--font-body);

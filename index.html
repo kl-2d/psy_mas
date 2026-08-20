@@ -844,6 +844,27 @@
             </option>
           </select>
         </div>
+        <div class="form-group">
+          <label for="message">Кратко: что вас беспокоит? <span class="optional-mark">(по желанию)</span></label>
+          <textarea id="message" name="message" rows="3" maxlength="1000" class="ym-disable-keys"
+            placeholder="Пара слов о вашем запросе — так я лучше подготовлюсь к первой встрече"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="preferred_time">Удобное время для связи <span class="optional-mark">(по желанию)</span></label>
+          <input type="text" id="preferred_time" name="preferred_time" maxlength="120"
+            placeholder="Например: будни после 18:00" />
+        </div>
+        <div class="form-group">
+          <label for="referral">Откуда вы узнали обо мне? <span class="optional-mark">(по желанию)</span></label>
+          <select id="referral" name="referral">
+            <option value="">— не указано —</option>
+            <option value="Рекомендация знакомых">Рекомендация знакомых</option>
+            <option value="Поиск (Яндекс/Google)">Поиск (Яндекс/Google)</option>
+            <option value="Psy-Chat / B17 / Profi">Psy-Chat / B17 / Profi</option>
+            <option value="Telegram / ВКонтакте">Telegram / ВКонтакте</option>
+            <option value="Другое">Другое</option>
+          </select>
+        </div>
         <div class="form-group consent-group">
           <label class="consent-label">
             <input type="checkbox" id="consent" name="consent" required />
@@ -852,6 +873,9 @@
           </label>
         </div>
         <button type="submit" class="cta-btn w-100">Отправить заявку</button>
+        <p class="form-privacy-note">
+          Всё, что вы напишете, конфиденциально и попадёт только к Анастасии.
+        </p>
       </form>
     </div>
   </div>

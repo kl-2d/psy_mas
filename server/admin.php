@@ -36,13 +36,16 @@ header('Content-Type: text/html; charset=utf-8');
 </style>
 <h1>Заявки с matsulskaya.ru (<?= count($rows) ?>)</h1>
 <table>
-  <tr><th>Когда</th><th>Имя</th><th>Контакт</th><th>Формат</th><th class="muted">IP</th></tr>
+  <tr><th>Когда</th><th>Имя</th><th>Контакт</th><th>Формат</th><th>Запрос</th><th>Время</th><th>Откуда</th><th class="muted">IP</th></tr>
   <?php foreach ($rows as $r): ?>
   <tr>
     <td><?= htmlspecialchars(date('d.m.Y H:i', strtotime($r['ts'] ?? '')) ?: '') ?></td>
     <td><?= htmlspecialchars($r['name'] ?? '') ?></td>
     <td><?= htmlspecialchars($r['contact'] ?? '') ?></td>
     <td><?= htmlspecialchars($r['service'] ?? '') ?></td>
+    <td><?= htmlspecialchars($r['message'] ?? '') ?></td>
+    <td><?= htmlspecialchars($r['time'] ?? '') ?></td>
+    <td><?= htmlspecialchars($r['referral'] ?? '') ?></td>
     <td class="muted"><?= htmlspecialchars($r['ip'] ?? '') ?></td>
   </tr>
   <?php endforeach; ?>

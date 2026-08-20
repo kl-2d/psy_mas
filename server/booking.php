@@ -39,13 +39,16 @@ if ($name === '' || $contact === '' || mb_strlen($name) > 200 || mb_strlen($cont
 }
 
 $entry = [
-    'ts'      => date('c'),
-    'name'    => $name,
-    'contact' => $contact,
-    'service' => mb_substr($service, 0, 300),
-    'consent' => $consent,
-    'ip'      => $_SERVER['REMOTE_ADDR'] ?? '',
-    'ua'      => mb_substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 300),
+    'ts'       => date('c'),
+    'name'     => $name,
+    'contact'  => $contact,
+    'service'  => mb_substr($service, 0, 300),
+    'message'  => mb_substr(trim((string)($_POST['message'] ?? '')), 0, 1000),
+    'time'     => mb_substr(trim((string)($_POST['preferred_time'] ?? '')), 0, 120),
+    'referral' => mb_substr(trim((string)($_POST['referral'] ?? '')), 0, 100),
+    'consent'  => $consent,
+    'ip'       => $_SERVER['REMOTE_ADDR'] ?? '',
+    'ua'       => mb_substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 300),
 ];
 
 // Append under an exclusive lock; data/ is denied to the web by .htaccess
@@ -66,7 +69,10 @@ if (!empty($config['notify_email'])) {
         . "Имя: {$name}\n"
         . "Контакт: {$contact}\n"
         . "Формат: {$service}\n"
-        . "Время: " . date('d.m.Y H:i') . "\n";
+        . ($entry['message'] !== '' ? "Запрос: {$entry['message']}\n" : '')
+        . ($entry['time'] !== '' ? "Удобное время: {$entry['time']}\n" : '')
+        . ($entry['referral'] !== '' ? "Откуда: {$entry['referral']}\n" : '')
+        . "Время заявки: " . date('d.m.Y H:i') . "\n";
     $subject = '=?UTF-8?B?' . base64_encode('Заявка с сайта — ' . $name) . '?=';
     $headers = "From: {$config['mail_from']}\r\n"
         . "Content-Type: text/plain; charset=UTF-8\r\n";
