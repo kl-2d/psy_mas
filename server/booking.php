@@ -86,7 +86,7 @@ if (!empty($config['notify_email'])) {
 // the Telegram notifications ("синичка"). Done server-side because api.telegram.org
 // is unreachable from RU datacenters, while script.google.com is fine.
 if (!empty($config['sheets_url'])) {
-    $payload = http_build_query([
+    $fields = [
         'name'           => $name,
         'contact'        => $contact,
         'service'        => $service,
@@ -94,16 +94,24 @@ if (!empty($config['sheets_url'])) {
         'preferred_time' => $entry['time'],
         'referral'       => $entry['referral'],
         'consent'        => $consent ? 'on' : '',
-    ]);
+    ];
     // short timeout: the visitor must never wait on a slow upstream
-    @file_get_contents($config['sheets_url'], false, stream_context_create([
+    $sent = @file_get_contents($config['sheets_url'], false, stream_context_create([
         'http' => [
             'method'  => 'POST',
             'header'  => "Content-Type: application/x-www-form-urlencoded\r\n",
-            'content' => $payload,
+            'content' => http_build_query($fields),
             'timeout' => 8,
         ],
     ]));
+    // queue for retry by cron — a lead must never end up unannounced
+    if ($sent === false) {
+        file_put_contents(
+            $dataDir . '/retry_queue.jsonl',
+            json_encode($fields, JSON_UNESCAPED_UNICODE) . "\n",
+            FILE_APPEND | LOCK_EX
+        );
+    }
 }
 
 if (!$stored && !$mailed) {
