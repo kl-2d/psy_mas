@@ -202,7 +202,8 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.textContent = 'Отправка...';
             btn.disabled = true;
 
-            const scriptURL = 'https://script.google.com/macros/s/AKfycbzrwKNdED440KFHB7IeNH_Dni91RAwKpL5fKfdiMRYqXY90ngyxVY4n7v8YkitH2cEoJw/exec';
+            // self-hosted endpoint (see server/), replaces the deleted Apps Script chain
+            const scriptURL = 'https://web-tseh.ru/api/psy/booking.php';
             const formData = new FormData(contactForm);
 
             fetch(scriptURL, { method: 'POST', body: formData })

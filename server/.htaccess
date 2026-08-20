@@ -1,0 +1,9 @@
+# deny direct web access to config and stored data
+<Files "config.php">
+  Require all denied
+</Files>
+<Files "config.example.php">
+  Require all denied
+</Files>
+RewriteEngine On
+RewriteRule ^data/ - [F,L]
