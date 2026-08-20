@@ -2,7 +2,9 @@
 // Bookings listing for the site owner: /api/psy/admin.php?key=<admin_key>
 declare(strict_types=1);
 
-$config = require __DIR__ . '/config.php';
+$config = require is_file('/srv/private/config.php')
+    ? '/srv/private/config.php'
+    : __DIR__ . '/config.php';
 
 if (($_GET['key'] ?? '') === '' || !hash_equals($config['admin_key'], (string)($_GET['key'] ?? ''))) {
     http_response_code(403);

@@ -202,27 +202,15 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.textContent = 'Отправка...';
             btn.disabled = true;
 
-            // Dual delivery: Google Sheet (Настя's inbox + синичка bot) and the
-            // self-hosted PHP log on web-tseh.ru as a backup. Success = either one landed,
-            // so a repeat of the "deleted spreadsheet" incident can't lose leads silently.
-            const sheetsURL = 'https://script.google.com/macros/s/AKfycbwhP4Rp9WlGwrGw0dlPgX4cvkDaBXdtSUfmshbCNYZarjKO2sG1-Aj0ngvOcNYHr-2g/exec';
-            const backupURL = 'https://web-tseh.ru/api/psy/booking.php';
+            // Single same-origin endpoint: it stores the lead locally and forwards it
+            // to the Apps Script (sheet row + синичка Telegram pings) server-side.
+            const bookingURL = '/api/booking.php';
             const formData = new FormData(contactForm);
 
-            const send = (url) => fetch(url, { method: 'POST', body: formData })
+            fetch(bookingURL, { method: 'POST', body: formData })
                 .then((r) => {
                     // fetch resolves on 404/500 too — must check status, otherwise leads are lost silently
                     if (!r.ok) throw new Error('HTTP ' + r.status);
-                    return true;
-                });
-
-            const attempts = [backupURL, sheetsURL].filter(Boolean).map(send);
-
-            Promise.allSettled(attempts)
-                .then((results) => {
-                    if (!results.some(r => r.status === 'fulfilled')) {
-                        throw new Error(results.map(r => r.reason?.message).join('; '));
-                    }
                     trackGoal('form_submit');
                     showToast('Спасибо за заявку! Мы свяжемся с вами в ближайшее время.');
                     contactForm.reset();

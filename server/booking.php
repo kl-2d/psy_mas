@@ -5,7 +5,10 @@
 
 declare(strict_types=1);
 
-$config = require __DIR__ . '/config.php';
+// config lives outside the webroot on the server; __DIR__ fallback for local runs
+$config = require is_file('/srv/private/config.php')
+    ? '/srv/private/config.php'
+    : __DIR__ . '/config.php';
 
 // CORS: the site lives on a different origin (GitHub Pages behind matsulskaya.ru)
 $allowedOrigins = $config['allowed_origins'];
@@ -79,15 +82,28 @@ if (!empty($config['notify_email'])) {
     $mailed = @mail($config['notify_email'], $subject, $body, $headers);
 }
 
-// Optional Telegram notification, enabled by filling tg_token/tg_chat_id in config
-if (!empty($config['tg_token']) && !empty($config['tg_chat_id'])) {
-    $text = "🌿 Новая заявка с сайта\nИмя: {$name}\nКонтакт: {$contact}\nФормат: {$service}";
-    @file_get_contents(
-        "https://api.telegram.org/bot{$config['tg_token']}/sendMessage?" . http_build_query([
-            'chat_id' => $config['tg_chat_id'],
-            'text'    => $text,
-        ])
-    );
+// Forward to the Google Apps Script: it appends the row to Настя's sheet and sends
+// the Telegram notifications ("синичка"). Done server-side because api.telegram.org
+// is unreachable from RU datacenters, while script.google.com is fine.
+if (!empty($config['sheets_url'])) {
+    $payload = http_build_query([
+        'name'           => $name,
+        'contact'        => $contact,
+        'service'        => $service,
+        'message'        => $entry['message'],
+        'preferred_time' => $entry['time'],
+        'referral'       => $entry['referral'],
+        'consent'        => $consent ? 'on' : '',
+    ]);
+    // short timeout: the visitor must never wait on a slow upstream
+    @file_get_contents($config['sheets_url'], false, stream_context_create([
+        'http' => [
+            'method'  => 'POST',
+            'header'  => "Content-Type: application/x-www-form-urlencoded\r\n",
+            'content' => $payload,
+            'timeout' => 8,
+        ],
+    ]));
 }
 
 if (!$stored && !$mailed) {

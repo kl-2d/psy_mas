@@ -12,8 +12,10 @@ return [
     ],
     // key for admin.php listing; generate long random hex
     'admin_key'       => 'CHANGE_ME',
-    // optional Telegram notifications: create a bot via @BotFather, put its
-    // token here and the chat id of whoever should receive the pings
+    // Apps Script web app URL: appends the row to the Google Sheet and sends
+    // the Telegram pings (Telegram API itself is blocked from RU datacenters)
+    'sheets_url'      => 'https://script.google.com/macros/s/.../exec',
+    // direct Telegram from PHP — leave empty unless the host can reach api.telegram.org
     'tg_token'        => '',
     'tg_chat_id'      => '',
 ];
