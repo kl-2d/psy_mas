@@ -27,6 +27,21 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq rsync sshpass
 
+      - name: Wait for Timeweb ssh (their filter flaps)
+        env:
+          SSHPASS: ${{ secrets.TIMEWEB_PASS }}
+          TW_HOST: ${{ secrets.TIMEWEB_HOST }}
+          TW_USER: ${{ secrets.TIMEWEB_USER }}
+        run: |
+          SSH_OPTS="-o StrictHostKeyChecking=accept-new -o ConnectTimeout=15"
+          for i in $(seq 1 20); do
+            if sshpass -e ssh $SSH_OPTS "$TW_USER@$TW_HOST" true 2>/dev/null; then
+              echo "ssh reachable (attempt $i)"; exit 0
+            fi
+            echo "attempt $i failed, retrying in 20s…"; sleep 20
+          done
+          echo "::error::Timeweb ssh unreachable after 20 attempts"; exit 1
+
       - name: Deploy site (matsulskaya.ru webroot)
         env:
           SSHPASS: ${{ secrets.TIMEWEB_PASS }}
