@@ -1,0 +1,77 @@
+name: Deploy to Timeweb
+
+# Manual trigger only (UI button + `gh workflow run deploy.yml`).
+# GitHub runner reaches Timeweb management ports even when the local ISP
+# filters them (same trick as the AIM project).
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry-run (no upload, just show the file list)"
+        type: boolean
+        default: true
+
+jobs:
+  deploy:
+    name: rsync to Timeweb
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-timeweb
+      cancel-in-progress: false
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Install rsync + sshpass
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq rsync sshpass
+
+      - name: Deploy site (matsulskaya.ru webroot)
+        env:
+          SSHPASS: ${{ secrets.TIMEWEB_PASS }}
+          TW_HOST: ${{ secrets.TIMEWEB_HOST }}
+          TW_USER: ${{ secrets.TIMEWEB_USER }}
+        run: |
+          SSH_OPTS="-o StrictHostKeyChecking=accept-new -o ConnectTimeout=20"
+          # the account hosts several sites; find the matsulskaya webroot
+          REMOTE_DIR=$(sshpass -e ssh $SSH_OPTS "$TW_USER@$TW_HOST" 'ls -d */public_html' | grep -i matsul | head -1)
+          if [ -z "$REMOTE_DIR" ]; then
+            echo "::error::matsulskaya webroot not found on the account; dirs are:"
+            sshpass -e ssh $SSH_OPTS "$TW_USER@$TW_HOST" 'ls -d */public_html'
+            exit 1
+          fi
+          echo "Remote dir: $REMOTE_DIR"
+          FLAGS="-avz"
+          [ "${{ inputs.dry_run }}" = "true" ] && FLAGS="$FLAGS --dry-run"
+          sshpass -e rsync $FLAGS \
+            --exclude .git --exclude .github --exclude .claude \
+            --exclude .playwright-mcp --exclude server \
+            --exclude deploy_timeweb.py --exclude .gitignore \
+            -e "ssh $SSH_OPTS" ./ "$TW_USER@$TW_HOST:$REMOTE_DIR/"
+
+      - name: Deploy booking backend (web-tseh /api/psy)
+        if: ${{ inputs.dry_run == false }}
+        env:
+          SSHPASS: ${{ secrets.TIMEWEB_PASS }}
+          TW_HOST: ${{ secrets.TIMEWEB_HOST }}
+          TW_USER: ${{ secrets.TIMEWEB_USER }}
+          TSEKH_DIR: ${{ secrets.TIMEWEB_TSEKH_DIR }}
+        run: |
+          SSH_OPTS="-o StrictHostKeyChecking=accept-new -o ConnectTimeout=20"
+          # config.php lives only on the server and is never overwritten here
+          sshpass -e ssh $SSH_OPTS "$TW_USER@$TW_HOST" "mkdir -p ${TSEKH_DIR}api/psy/data"
+          for f in booking.php admin.php .htaccess; do
+            sshpass -e scp -O $SSH_OPTS "server/$f" "$TW_USER@$TW_HOST:${TSEKH_DIR}api/psy/$f"
+          done
+          sshpass -e scp -O $SSH_OPTS server/data/.htaccess "$TW_USER@$TW_HOST:${TSEKH_DIR}api/psy/data/.htaccess"
+
+      - name: Verify production
+        if: ${{ inputs.dry_run == false }}
+        run: |
+          sleep 3
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://matsulskaya.ru/)
+          echo "matsulskaya.ru -> HTTP $code"
+          curl -s https://matsulskaya.ru/ | grep -q 'Кратко: что вас беспокоит' \
+            && echo "new version marker found" \
+            || { echo "::error::new version marker NOT found on prod"; exit 1; }
