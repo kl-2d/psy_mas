@@ -273,7 +273,38 @@ document.addEventListener('DOMContentLoaded', () => {
         requestAnimationFrame(scrollUp);
     });
 
-    // 9. Динамический год в копирайте
+    // 9. Лайтбокс для документов об образовании
+    const docLinks = document.querySelectorAll('.doc-link');
+    if (docLinks.length) {
+        const lightbox = document.createElement('div');
+        lightbox.className = 'lightbox';
+        lightbox.setAttribute('role', 'dialog');
+        lightbox.setAttribute('aria-label', 'Просмотр документа');
+        const lightboxImg = document.createElement('img');
+        lightbox.appendChild(lightboxImg);
+        document.body.appendChild(lightbox);
+
+        docLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                lightboxImg.src = link.getAttribute('href');
+                lightboxImg.alt = link.querySelector('img')?.alt || '';
+                lightbox.classList.add('is-open');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        const closeLightbox = () => {
+            lightbox.classList.remove('is-open');
+            document.body.style.overflow = '';
+        };
+        lightbox.addEventListener('click', closeLightbox);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    }
+
+    // 10. Динамический год в копирайте
     const yearEl = document.getElementById('currentYear');
     if (yearEl) {
         yearEl.textContent = new Date().getFullYear();

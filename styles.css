@@ -585,6 +585,84 @@ section {
   border-radius: 50%;
 }
 
+/* education documents gallery */
+.docs-block {
+  margin-top: 3rem;
+}
+
+.docs-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+.docs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.doc-item {
+  margin: 0;
+}
+
+.doc-link {
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background-color: var(--card);
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.doc-link:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-soft);
+}
+
+.doc-link img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top;
+}
+
+.doc-item figcaption {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 0.5rem;
+  line-height: 1.4;
+}
+
+/* lightbox for document viewing */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(34, 48, 43, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-smooth), visibility var(--transition-smooth);
+  z-index: 150;
+  cursor: zoom-out;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox img {
+  max-width: min(920px, 100%);
+  max-height: 92vh;
+  border-radius: 8px;
+  box-shadow: var(--shadow-lift);
+}
+
 .restrictions {
   margin-top: 3rem;
   background-color: var(--paper-shade);
