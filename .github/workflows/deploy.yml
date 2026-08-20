@@ -1,19 +1,25 @@
 name: Deploy to Timeweb
 
 # Manual trigger only (UI button + `gh workflow run deploy.yml`).
-# GitHub runner reaches Timeweb management ports even when the local ISP
-# filters them (same trick as the AIM project).
+# GitHub runner reaches Timeweb even when the local ISP filters its ports.
+# Timeweb's ssh access itself comes and goes (panel-controlled window), so
+# the workflow falls back to FTP with the same credentials when ssh is down.
 on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Dry-run (no upload, just show the file list)"
+        description: "Dry-run (no upload, just show what would change)"
         type: boolean
         default: true
 
+env:
+  TW_HOST: ${{ secrets.TIMEWEB_HOST }}
+  TW_USER: ${{ secrets.TIMEWEB_USER }}
+  SSHPASS: ${{ secrets.TIMEWEB_PASS }}
+
 jobs:
   deploy:
-    name: rsync to Timeweb
+    name: deploy to Timeweb
     runs-on: ubuntu-latest
     concurrency:
       group: deploy-timeweb
@@ -22,64 +28,88 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
-      - name: Install rsync + sshpass
+      - name: Install rsync + sshpass + lftp
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq rsync sshpass
+          sudo apt-get install -y -qq rsync sshpass lftp
 
-      - name: Wait for Timeweb ssh (their filter flaps)
-        env:
-          SSHPASS: ${{ secrets.TIMEWEB_PASS }}
-          TW_HOST: ${{ secrets.TIMEWEB_HOST }}
-          TW_USER: ${{ secrets.TIMEWEB_USER }}
+      - name: Pick transport (ssh preferred, ftp fallback)
         run: |
           SSH_OPTS="-o StrictHostKeyChecking=accept-new -o ConnectTimeout=15"
-          for i in $(seq 1 20); do
+          for i in 1 2 3; do
             if sshpass -e ssh $SSH_OPTS "$TW_USER@$TW_HOST" true 2>/dev/null; then
-              echo "ssh reachable (attempt $i)"; exit 0
+              echo "METHOD=ssh" >> "$GITHUB_ENV"; echo "ssh reachable"; exit 0
             fi
-            echo "attempt $i failed, retrying in 20s…"; sleep 20
+            sleep 10
           done
-          echo "::error::Timeweb ssh unreachable after 20 attempts"; exit 1
-
-      - name: Deploy site (matsulskaya.ru webroot)
-        env:
-          SSHPASS: ${{ secrets.TIMEWEB_PASS }}
-          TW_HOST: ${{ secrets.TIMEWEB_HOST }}
-          TW_USER: ${{ secrets.TIMEWEB_USER }}
-        run: |
-          SSH_OPTS="-o StrictHostKeyChecking=accept-new -o ConnectTimeout=20"
-          # the account hosts several sites; find the matsulskaya webroot
-          REMOTE_DIR=$(sshpass -e ssh $SSH_OPTS "$TW_USER@$TW_HOST" 'ls -d */public_html' | grep -i matsul | head -1)
-          if [ -z "$REMOTE_DIR" ]; then
-            echo "::error::matsulskaya webroot not found on the account; dirs are:"
-            sshpass -e ssh $SSH_OPTS "$TW_USER@$TW_HOST" 'ls -d */public_html'
-            exit 1
+          echo "ssh down, probing ftp…"
+          if lftp -e "set net:timeout 20; set net:max-retries 2; cls -1; quit" \
+               -u "$TW_USER,$SSHPASS" "ftp://$TW_HOST" >/dev/null 2>&1; then
+            echo "METHOD=ftp" >> "$GITHUB_ENV"; echo "ftp reachable"; exit 0
           fi
-          echo "Remote dir: $REMOTE_DIR"
+          echo "::error::neither ssh nor ftp reachable on Timeweb"; exit 1
+
+      - name: Detect matsulskaya webroot
+        run: |
+          if [ "$METHOD" = "ssh" ]; then
+            DIRS=$(sshpass -e ssh -o StrictHostKeyChecking=accept-new "$TW_USER@$TW_HOST" 'ls -d */public_html')
+          else
+            DIRS=$(lftp -e "set net:timeout 20; cls -1; quit" -u "$TW_USER,$SSHPASS" "ftp://$TW_HOST" \
+                   | sed 's#/$##' | while read -r d; do echo "$d/public_html"; done)
+          fi
+          REMOTE_DIR=$(echo "$DIRS" | grep -i matsul | head -1)
+          if [ -z "$REMOTE_DIR" ]; then
+            echo "::error::matsulskaya webroot not found; dirs:"; echo "$DIRS"; exit 1
+          fi
+          echo "REMOTE_DIR=$REMOTE_DIR" >> "$GITHUB_ENV"
+          echo "Remote dir: $REMOTE_DIR (via $METHOD)"
+
+      - name: Deploy site via ssh/rsync
+        if: ${{ env.METHOD == 'ssh' }}
+        run: |
           FLAGS="-avz"
           [ "${{ inputs.dry_run }}" = "true" ] && FLAGS="$FLAGS --dry-run"
           sshpass -e rsync $FLAGS \
             --exclude .git --exclude .github --exclude .claude \
             --exclude .playwright-mcp --exclude server \
             --exclude deploy_timeweb.py --exclude .gitignore \
-            -e "ssh $SSH_OPTS" ./ "$TW_USER@$TW_HOST:$REMOTE_DIR/"
+            -e "ssh -o StrictHostKeyChecking=accept-new" \
+            ./ "$TW_USER@$TW_HOST:$REMOTE_DIR/"
+
+      - name: Deploy site via ftp/lftp
+        if: ${{ env.METHOD == 'ftp' }}
+        run: |
+          MIRROR="mirror -R --verbose --only-newer \
+            --exclude-glob .git*/ --exclude-glob .github/ --exclude-glob .claude/ \
+            --exclude-glob .playwright-mcp/ --exclude-glob server/ \
+            --exclude-glob deploy_timeweb.py --exclude-glob .gitignore \
+            ./ $REMOTE_DIR/"
+          [ "${{ inputs.dry_run }}" = "true" ] && MIRROR="$MIRROR --dry-run"
+          lftp -e "set net:timeout 30; set net:max-retries 2; $MIRROR; quit" \
+            -u "$TW_USER,$SSHPASS" "ftp://$TW_HOST"
 
       - name: Deploy booking backend (web-tseh /api/psy)
         if: ${{ inputs.dry_run == false }}
         env:
-          SSHPASS: ${{ secrets.TIMEWEB_PASS }}
-          TW_HOST: ${{ secrets.TIMEWEB_HOST }}
-          TW_USER: ${{ secrets.TIMEWEB_USER }}
           TSEKH_DIR: ${{ secrets.TIMEWEB_TSEKH_DIR }}
         run: |
-          SSH_OPTS="-o StrictHostKeyChecking=accept-new -o ConnectTimeout=20"
           # config.php lives only on the server and is never overwritten here
-          sshpass -e ssh $SSH_OPTS "$TW_USER@$TW_HOST" "mkdir -p ${TSEKH_DIR}api/psy/data"
-          for f in booking.php admin.php .htaccess; do
-            sshpass -e scp -O $SSH_OPTS "server/$f" "$TW_USER@$TW_HOST:${TSEKH_DIR}api/psy/$f"
-          done
-          sshpass -e scp -O $SSH_OPTS server/data/.htaccess "$TW_USER@$TW_HOST:${TSEKH_DIR}api/psy/data/.htaccess"
+          if [ "$METHOD" = "ssh" ]; then
+            SSH_OPTS="-o StrictHostKeyChecking=accept-new"
+            sshpass -e ssh $SSH_OPTS "$TW_USER@$TW_HOST" "mkdir -p ${TSEKH_DIR}api/psy/data"
+            for f in booking.php admin.php .htaccess; do
+              sshpass -e scp -O $SSH_OPTS "server/$f" "$TW_USER@$TW_HOST:${TSEKH_DIR}api/psy/$f"
+            done
+            sshpass -e scp -O $SSH_OPTS server/data/.htaccess "$TW_USER@$TW_HOST:${TSEKH_DIR}api/psy/data/.htaccess"
+          else
+            lftp -e "set net:timeout 30; \
+              mkdir -pf ${TSEKH_DIR}api/psy/data; \
+              put server/booking.php -o ${TSEKH_DIR}api/psy/booking.php; \
+              put server/admin.php -o ${TSEKH_DIR}api/psy/admin.php; \
+              put server/.htaccess -o ${TSEKH_DIR}api/psy/.htaccess; \
+              put server/data/.htaccess -o ${TSEKH_DIR}api/psy/data/.htaccess; \
+              quit" -u "$TW_USER,$SSHPASS" "ftp://$TW_HOST"
+          fi
 
       - name: Verify production
         if: ${{ inputs.dry_run == false }}
