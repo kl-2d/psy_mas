@@ -11,7 +11,8 @@ const initMetrika = () => {
         k = e.createElement(t); a = e.getElementsByTagName(t)[0];
         k.async = 1; k.src = r; a.parentNode.insertBefore(k, a);
     })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
-    // Form has no free-text fields, so webvisor exposure is limited to masked inputs.
+    // Personal/health-adjacent form fields (name, contact, request textarea) carry
+    // ym-disable-keys, so webvisor never records their contents (152-FZ art. 10).
     ym(METRIKA_ID, 'init', {
         clickmap: true,
         trackLinks: true,
