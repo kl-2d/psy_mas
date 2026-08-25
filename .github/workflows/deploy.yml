@@ -62,3 +62,16 @@ jobs:
           if [ "$code" != "200" ]; then
             echo "::warning::site did not answer 200 (DNS may still point elsewhere)"
           fi
+
+      - name: IndexNow ping (Yandex)
+        if: ${{ inputs.dry_run != true }}
+        continue-on-error: true
+        run: |
+          jq -n '{
+            host: "matsulskaya.ru",
+            key: "6adeca91d4a61279de5fa1d46d77d8fa",
+            keyLocation: "https://matsulskaya.ru/6adeca91d4a61279de5fa1d46d77d8fa.txt",
+            urlList: ["https://matsulskaya.ru/"]
+          }' > payload.json
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST https://yandex.com/indexnow             -H 'Content-Type: application/json; charset=utf-8' --data @payload.json)
+          echo "IndexNow -> HTTP $code"
