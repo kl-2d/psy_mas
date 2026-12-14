@@ -557,6 +557,12 @@ section {
 
 /* step 4: the circle is complete */
 
+/* motto under the steps: reuses the approach quote look, but closes the section */
+.steps-quote {
+  max-width: 920px;
+  margin: 2.5rem auto 0;
+}
+
 /* ---------- about ---------- */
 
 .about-container {
