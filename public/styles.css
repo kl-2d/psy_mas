@@ -292,7 +292,21 @@ section {
   background-color: var(--apricot);
 }
 
-.hero-content h1 {
+/* h1 is the small eyebrow line (SEO keywords); undo the global h1 type scale */
+h1.hero-eyebrow {
+  font-family: inherit;
+  line-height: 1.4;
+}
+
+/* the big emotional headline is a <p> that looks like the old h1 */
+.hero-content .hero-title {
+  font-family: var(--font-heading);
+  font-weight: 560;
+  line-height: 1.22;
+  color: var(--ink);
+  text-wrap: balance;
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  letter-spacing: -0.01em;
   margin-bottom: 1.4rem;
 }
 
