@@ -1,0 +1,45 @@
+---
+// Shared <head> + body shell. Pages compose Header / Footer / BookingModal themselves.
+interface Props {
+  title: string;
+  /** Absolute canonical URL */
+  canonical: string;
+  description?: string;
+  noindex?: boolean;
+  /** Load /script.js (modal, FAQ, lightbox, form). Off for static legal pages. */
+  script?: boolean;
+}
+const { title, canonical, description, noindex = false, script = true } = Astro.props;
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <slot name="verification" />
+    <title>{title}</title>
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Piazzolla:ital,opsz,wght@0,8..30,400..700;1,8..30,400..700&family=Golos+Text:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+    {/* Absolute paths so the layout also works on /slug/ pages */}
+    <link rel="stylesheet" href="/styles.css" />
+
+    <!-- Favicon: the open ring — unfinished gestalt -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='36' fill='none' stroke='%2335544A' stroke-width='14' stroke-linecap='round' stroke-dasharray='196 40' transform='rotate(-60 50 50)'/></svg>"
+    />
+    <link rel="canonical" href={canonical} />
+    {description && <meta name="description" content={description} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+    {script && <script is:inline src="/script.js"></script>}
+  </body>
+</html>

@@ -1,0 +1,62 @@
+---
+// Site footer. `minimal` is the stripped legal-page variant (copyright + credit only).
+import Credit from './Credit.astro';
+
+interface Props {
+  minimal?: boolean;
+}
+const { minimal = false } = Astro.props;
+---
+{
+  minimal ? (
+    <footer class="footer">
+      <div class="container copyright">
+        {/* Static year: legal pages do not load script.js, which fills #currentYear */}
+        <p>&copy; <span id="currentYear">2026</span> Анастасия Мацульская. Все права защищены.</p>
+        <Credit />
+      </div>
+    </footer>
+  ) : (
+    <footer class="footer">
+      <div class="container footer-container">
+        <div class="footer-info">
+          <h3>Анастасия Мацульская</h3>
+          <p>Бережная психологическая поддержка</p>
+        </div>
+        <div class="footer-contacts">
+          <h4>Контакты</h4>
+          <a href="https://t.me/Nastypsy" target="_blank" rel="noopener noreferrer" class="social-link"
+            aria-label="Telegram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+            </svg>
+            Telegram
+          </a>
+          <a href="https://vk.com/avadimovna" target="_blank" rel="noopener noreferrer" class="social-link"
+            aria-label="ВКонтакте">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12.785 18.297c-6.318 0-9.921-4.332-10.071-11.54h3.165c.104 5.291 2.438 7.532 4.286 7.994V6.757h2.98v4.563c1.825-.196 3.742-2.276 4.389-4.563h2.98c-.497 2.819-2.577 4.899-4.056 5.754 1.479.693 3.848 2.507 4.749 5.786h-3.28c-.705-2.195-2.461-3.893-4.782-4.124v4.124h-.36z" />
+            </svg>
+            ВКонтакте
+          </a>
+          <p>
+            <a href="https://yandex.ru/maps/?text=Воронеж%2C%20ул.%20Платонова%2025" target="_blank"
+              rel="noopener noreferrer">Воронеж, ул. Платонова 25</a>
+            /
+            <a href="https://yandex.ru/maps/?text=Воронеж%2C%20ул.%20Ключникова%206" target="_blank"
+              rel="noopener noreferrer">ул. Ключникова 6</a>
+          </p>
+        </div>
+      </div>
+      <div class="container copyright">
+        <p>
+          &copy; <span id="currentYear"></span> Анастасия Мацульская. Все права защищены. Обращение к
+          специалисту не является медицинской услугой.
+          <a href="/privacy.html" class="privacy-link">Политика обработки персональных данных</a>
+        </p>
+        <Credit />
+      </div>
+    </footer>  )
+}

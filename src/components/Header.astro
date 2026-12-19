@@ -1,0 +1,39 @@
+---
+import { navLinks } from '../data/nav';
+
+interface Props {
+  /** On the home page nav links are "#id" (script.js smooth-scroll binds to a[href^="#"]);
+   *  elsewhere they are "/#id". */
+  home?: boolean;
+  /** Legal-page variant: logo link only, no nav/burger. */
+  minimal?: boolean;
+}
+const { home = false, minimal = false } = Astro.props;
+const prefix = home ? '' : '/';
+---
+<header class="header">
+  <div class="container header-container">
+    {
+      minimal ? (
+        <div class="logo"><a href="/" style="color: inherit; text-decoration: none;">Анастасия Мацульская</a></div>
+      ) : (
+        <>
+          {home ? (
+            <div class="logo">Анастасия Мацульская</div>
+          ) : (
+            <div class="logo"><a href="/" style="color: inherit; text-decoration: none;">Анастасия Мацульская</a></div>
+          )}
+          <nav class="nav" id="mainNav">
+            {navLinks.map((l) => <a href={`${prefix}#${l.id}`}>{l.label}</a>)}
+            <button class="cta-btn small cta-trigger">Записаться</button>
+          </nav>
+          <button class="burger" id="burgerBtn" aria-label="Открыть меню">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </>
+      )
+    }
+  </div>
+</header>

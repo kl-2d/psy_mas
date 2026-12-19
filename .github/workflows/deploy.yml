@@ -13,7 +13,7 @@ on:
 
 jobs:
   deploy:
-    name: rsync to kl2d-web
+    name: build + rsync to kl2d-web
     runs-on: ubuntu-latest
     concurrency:
       group: deploy-matsulskaya
@@ -21,6 +21,21 @@ jobs:
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
+
+      - name: Set up pnpm + node
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Build site (Astro)
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
 
       - name: Set up ssh key
         env:
@@ -35,13 +50,11 @@ jobs:
         run: |
           FLAGS="-avz --delete"
           [ "${{ inputs.dry_run }}" = "true" ] && FLAGS="$FLAGS --dry-run"
-          # server/ holds the backend sources; they are deployed separately below
+          # dist/ is the whole site; server/ sources are deployed separately below.
+          # --exclude api keeps the backend dir (and its logs/queue) out of --delete.
           rsync $FLAGS -e "ssh -i ~/.ssh/deploy -o StrictHostKeyChecking=yes" \
-            --exclude .git --exclude .github --exclude .claude \
-            --exclude .playwright-mcp --exclude server \
-            --exclude deploy_timeweb.py --exclude .gitignore \
             --exclude api \
-            ./ root@${{ secrets.SELECTEL_HOST }}:/srv/sites/matsulskaya/
+            dist/ root@${{ secrets.SELECTEL_HOST }}:/srv/sites/matsulskaya/
 
       - name: Deploy booking backend
         if: ${{ inputs.dry_run != true }}
@@ -67,11 +80,14 @@ jobs:
         if: ${{ inputs.dry_run != true }}
         continue-on-error: true
         run: |
-          jq -n '{
+          # Every deployed URL from the freshly built sitemap, as a JSON list
+          urls=$(grep -o '<loc>[^<]*</loc>' dist/sitemap-0.xml | sed 's/<[^>]*>//g' | jq -R . | jq -s .)
+          jq -n --argjson urls "$urls" '{
             host: "matsulskaya.ru",
             key: "6adeca91d4a61279de5fa1d46d77d8fa",
             keyLocation: "https://matsulskaya.ru/6adeca91d4a61279de5fa1d46d77d8fa.txt",
-            urlList: ["https://matsulskaya.ru/"]
+            urlList: $urls
           }' > payload.json
-          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST https://yandex.com/indexnow             -H 'Content-Type: application/json; charset=utf-8' --data @payload.json)
-          echo "IndexNow -> HTTP $code"
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST https://yandex.com/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data @payload.json)
+          echo "IndexNow -> HTTP $code ($(echo "$urls" | jq length) urls)"
