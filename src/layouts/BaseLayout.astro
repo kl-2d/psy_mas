@@ -1,5 +1,6 @@
 ---
 // Shared <head> + body shell. Pages compose Header / Footer / BookingModal themselves.
+import MobileCtaBar from '../components/MobileCtaBar.astro';
 interface Props {
   title: string;
   /** Absolute canonical URL */
@@ -40,6 +41,8 @@ const { title, canonical, description, noindex = false, script = true } = Astro.
   </head>
   <body>
     <slot />
+    {/* Skip on static legal pages (script={false}) that have no modal or /script.js */}
+    {script && <MobileCtaBar />}
     {script && <script is:inline src="/script.js"></script>}
   </body>
 </html>

@@ -28,7 +28,7 @@ import { tariffs } from '../data/pricing';
         style="position:absolute;left:-9999px;height:0;width:0;border:0;padding:0" />
       <div class="form-group">
         <label for="name">Ваше имя</label>
-        <input type="text" id="name" name="name" required placeholder="Имя" class="ym-disable-keys" />
+        <input type="text" id="name" name="name" required placeholder="Имя" autocomplete="name" class="ym-disable-keys" />
       </div>
       <div class="form-group">
         <label for="contact">Telegram или номер телефона</label>
@@ -65,7 +65,7 @@ import { tariffs } from '../data/pricing';
         </select>
       </div>
       <div class="form-group consent-group">
-        <label class="consent-label">
+        <label class="consent-label" for="consent">
           <input type="checkbox" id="consent" name="consent" required />
           <span>Согласен(а) на <a href="/privacy.html" target="_blank" rel="noopener">обработку
               персональных данных</a></span>

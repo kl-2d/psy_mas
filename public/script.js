@@ -119,6 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
         mainNav.classList.add('is-open');
         mobileOverlay.classList.add('is-visible');
         document.body.style.overflow = 'hidden';
+        updateMobileCtaBar();
     };
 
     const closeMobileMenu = () => {
@@ -126,6 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
         mainNav.classList.remove('is-open');
         mobileOverlay.classList.remove('is-visible');
         document.body.style.overflow = '';
+        updateMobileCtaBar();
     };
 
     burgerBtn.addEventListener('click', () => {
@@ -145,13 +147,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const openModal = () => {
         closeMobileMenu();
+        if (!modalOverlay) return;
         modalOverlay.classList.add('is-open');
         document.body.style.overflow = 'hidden';
+        updateMobileCtaBar();
     };
 
     const closeModal = () => {
+        if (!modalOverlay) return;
         modalOverlay.classList.remove('is-open');
         document.body.style.overflow = '';
+        updateMobileCtaBar();
     };
 
     ctaTriggers.forEach(btn => {
@@ -293,12 +299,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 lightboxImg.alt = link.querySelector('img')?.alt || '';
                 lightbox.classList.add('is-open');
                 document.body.style.overflow = 'hidden';
+                updateMobileCtaBar();
             });
         });
 
         const closeLightbox = () => {
             lightbox.classList.remove('is-open');
             document.body.style.overflow = '';
+            updateMobileCtaBar();
         };
         lightbox.addEventListener('click', closeLightbox);
         document.addEventListener('keydown', (e) => {
@@ -310,5 +318,46 @@ document.addEventListener('DOMContentLoaded', () => {
     const yearEl = document.getElementById('currentYear');
     if (yearEl) {
         yearEl.textContent = new Date().getFullYear();
+    }
+
+    // 11. Sticky mobile CTA bar visibility (hidden on hero, footer, modal, lightbox, menu)
+    const mobileCtaBar = document.getElementById('mobileCtaBar');
+    const heroEl = document.getElementById('hero');
+    const heroTarget = (heroEl && heroEl.querySelector('.cta-trigger')) || heroEl;
+    // Subpages without a hero show the bar immediately until footer/overlay hides it
+    let heroCtaPassed = !heroTarget;
+    let footerVisible = false;
+
+    function updateMobileCtaBar() {
+        if (!mobileCtaBar) return;
+        const modalOpen = modalOverlay ? modalOverlay.classList.contains('is-open') : false;
+        const lightboxOpen = Boolean(document.querySelector('.lightbox.is-open'));
+        const menuOpen = mainNav ? mainNav.classList.contains('is-open') : false;
+        const shouldShow = heroCtaPassed && !footerVisible && !modalOpen && !lightboxOpen && !menuOpen;
+        mobileCtaBar.classList.toggle('is-visible', shouldShow);
+        mobileCtaBar.setAttribute('aria-hidden', String(!shouldShow));
+    }
+
+    if (mobileCtaBar) {
+        if (heroTarget) {
+            // Offset by the 68px sticky header so the bar appears once the hero CTA slides behind it
+            const heroObserver = new IntersectionObserver((entries) => {
+                const entry = entries[0];
+                heroCtaPassed = !entry.isIntersecting && entry.boundingClientRect.top < 68;
+                updateMobileCtaBar();
+            }, { rootMargin: '-68px 0px 0px 0px', threshold: 0 });
+            heroObserver.observe(heroTarget);
+        }
+
+        const footerEl = document.querySelector('footer');
+        if (footerEl) {
+            const footerObserver = new IntersectionObserver((entries) => {
+                footerVisible = entries[0].isIntersecting;
+                updateMobileCtaBar();
+            }, { threshold: 0 });
+            footerObserver.observe(footerEl);
+        }
+
+        updateMobileCtaBar();
     }
 });

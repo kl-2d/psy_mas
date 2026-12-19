@@ -1432,6 +1432,11 @@ h1.hero-eyebrow {
 
 /* ---------- mobile ---------- */
 
+/* Hidden above 768px so desktop layout stays completely untouched */
+.mobile-cta-bar {
+  display: none;
+}
+
 .mobile-overlay {
   position: fixed;
   inset: 0;
@@ -1503,5 +1508,228 @@ h1.hero-eyebrow {
 
   .footer-container {
     flex-direction: column;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Compact hero so eyebrow, headline, and CTA stay above the fold on 390x844 phones */
+  #hero {
+    padding: 20px 0 48px;
+  }
+
+  .hero-container {
+    gap: 1.15rem;
+  }
+
+  .hero-photo {
+    width: min(210px, 48vw);
+    max-height: 215px;
+    aspect-ratio: 4 / 4.4;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .hero-ring {
+    inset: -6% -8% auto auto;
+    width: 58%;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.78rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .hero-eyebrow::before {
+    width: 20px;
+    flex-shrink: 0;
+  }
+
+  .hero-content .hero-title {
+    font-size: clamp(1.6rem, 6.6vw, 2rem);
+    line-height: 1.18;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-content .subtitle {
+    font-size: 0.94rem;
+    line-height: 1.5;
+    margin-bottom: 1.1rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+  }
+
+  .hero-actions .cta-btn {
+    width: 100%;
+    padding: 0.85rem 1.25rem;
+    font-size: 0.95rem;
+    text-align: center;
+  }
+
+  .trust-trigger {
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  /* Persistent mobile booking bar */
+  .mobile-cta-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* Sit below the mobile nav backdrop (60) and modals (100) so overlays always cover it */
+    z-index: 55;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
+    background-color: rgba(250, 248, 245, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -6px 24px rgba(34, 48, 43, 0.08);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(100%);
+    transition: transform var(--transition-smooth), opacity var(--transition-smooth),
+      visibility var(--transition-smooth);
+  }
+
+  .mobile-cta-bar.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .mobile-cta-primary,
+  .mobile-cta-tg {
+    min-height: 46px;
+    padding: 0.65rem 1rem;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    text-align: center;
+  }
+
+  .mobile-cta-primary {
+    flex: 1.35;
+  }
+
+  .mobile-cta-bar .mobile-cta-tg {
+    flex: 1;
+    background-color: var(--card);
+  }
+
+  .mobile-cta-bar .cta-btn:hover {
+    transform: none;
+  }
+
+  /* Lift floating controls above the bottom bar + home indicator */
+  .scroll-top {
+    bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+    right: 1rem;
+  }
+
+  .toast {
+    bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Footer links: >=44px tap targets */
+  .footer .social-link {
+    min-height: 44px;
+    padding: 0.5rem 0;
+    margin-bottom: 0.15rem;
+  }
+
+  .footer-contacts p a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 0;
+  }
+
+  .privacy-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 0;
+    margin-left: 0;
+  }
+
+  /* Booking modal & form: fit small viewports + on-screen keyboard, >=44px tap targets */
+  .modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal {
+    max-width: 100%;
+    /* Dynamic viewport height keeps the modal scrollable when the on-screen keyboard opens */
+    max-height: 100dvh;
+    border-radius: var(--radius) var(--radius) 0 0;
+    padding: 2.5rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modal h2 {
+    padding-right: 2.25rem;
+  }
+
+  .modal-close {
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .form-group {
+    margin-bottom: 1rem;
+  }
+
+  /* Explicit 16px prevents iOS Safari from auto-zooming on focus */
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    font-size: 16px;
+    scroll-margin: 1rem 0;
+  }
+
+  .form-group textarea:focus {
+    border-color: var(--pine);
+    outline: none;
+  }
+
+  .consent-group .consent-label {
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 44px;
+    padding: 0.35rem 0;
+  }
+
+  .consent-group input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    margin-top: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-cta-bar {
+    transition: none;
+    transform: none;
   }
 }
