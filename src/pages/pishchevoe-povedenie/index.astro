@@ -1,0 +1,374 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import BookingModal from '../../components/BookingModal.astro';
+import { tariffs } from '../../data/pricing';
+import { faqEating, faqEatingLd } from '../../data/faq-eating';
+
+const title = 'Психолог по пищевому поведению в Воронеже и онлайн — Анастасия Мацульская';
+const description =
+  'Психологическая работа с эмоциональным и компульсивным перееданием, срывами после диет и отношениями с телом. Гештальт-терапевт, онлайн и очно в Воронеже. Бесплатное знакомство 20 минут.';
+
+// Pull free intro, online, and in-person individual tariffs from the single source of truth;
+// exclude couples therapy since this landing covers individual work.
+const eatingTariffNames = new Set([
+  'Ознакомительная сессия',
+  'Индивидуальная онлайн-консультация',
+  'Индивидуальный личный приём',
+]);
+const eatingTariffs = tariffs.filter((t) => eatingTariffNames.has(t.ld.name));
+
+const signs = [
+  'Едите, когда тревожно, грустно или скучно, — и только потом замечаете, что не были голодны.',
+  'Живёте по кругу: строгая диета, срыв, чувство вины, новая диета с понедельника.',
+  'Вечером или ночью «уносит» — и утром стыдно за вчерашнее.',
+  'Еда — единственное, что быстро успокаивает и радует.',
+  'Постоянно думаете о еде и весе: считаете, контролируете, запрещаете себе.',
+  'Трудно смотреть на себя в зеркало, тело кажется врагом, которого надо исправить.',
+];
+
+const approachItems = [
+  {
+    title: 'Замечаем.',
+    text: 'Что вы чувствуете перед тем, как потянуться к еде, во время и после. Часто уже это первое открытие.',
+  },
+  {
+    title: 'Понимаем.',
+    text: 'Какую задачу выполняет еда в вашей жизни, откуда взялись правила и запреты, как вы обращаетесь с собой.',
+  },
+  {
+    title: 'Пробуем новое.',
+    text: 'Ищем другие способы выдерживать сильные чувства, отдыхать, получать поддержку — в вашем темпе, без насилия над собой.',
+  },
+  {
+    title: 'Возвращаемся к телу.',
+    text: 'Учимся слышать сигналы голода и насыщения, относиться к телу с уважением, а не как к проекту по исправлению.',
+  },
+];
+
+const testQuestions = [
+  'Я ем больше обычного, когда тревожусь, злюсь или расстроена.',
+  'Мне трудно отличить, голодна я или просто устала/скучаю.',
+  'После еды я часто чувствую вину или стыд.',
+  'Я регулярно сажусь на диеты, а потом срываюсь.',
+  'Еда — самый быстрый способ себя успокоить или порадовать.',
+];
+
+const steps = [
+  {
+    number: 1,
+    title: 'Бесплатное знакомство, 20 минут онлайн.',
+    text: 'Вы рассказываете, что беспокоит, я помогаю сформулировать запрос, и мы проясняем, работаю ли я с ним.',
+  },
+  {
+    number: 2,
+    title: 'Регулярные сессии.',
+    text: '55 минут, обычно раз в неделю, онлайн или очно в Воронеже.',
+  },
+  {
+    number: 3,
+    title: 'В вашем темпе.',
+    text: 'Первые 4–5 встреч — настройка и знакомство, 10–15 — работа с конкретным запросом, от 20 — более глубокая работа. Бывают шаги назад — это нормальная часть процесса.',
+  },
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonical="https://matsulskaya.ru/pishchevoe-povedenie/"
+  noindex={true}
+>
+  <Fragment slot="head">
+    <link rel="apple-touch-icon" href="/src/apple-touch-icon.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://matsulskaya.ru/pishchevoe-povedenie/" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://matsulskaya.ru/src/main_opt.jpg" />
+    <meta property="og:locale" content="ru_RU" />
+
+    {/* is:inline + set:html keeps the JSON-LD untouched by Astro */}
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(faqEatingLd, null, 2)} />
+  </Fragment>
+
+  {/* Non-home mode prefixes nav anchor links with "/" so they return to the home sections */}
+  <Header />
+
+  <main class="eating-page">
+    {/* id="hero" lets /script.js observe the primary CTA and reveal the mobile bottom bar after it scrolls past */}
+    <section id="hero" class="fade-section eating-hero">
+      <div class="container eating-hero-inner">
+        <svg class="eating-hero-ring" viewBox="0 0 106 106" aria-hidden="true">
+          <circle cx="53" cy="53" r="49.5" transform="rotate(-50 53 53)" />
+        </svg>
+        <div class="eating-hero-content">
+          <h1>Психолог по пищевому поведению в Воронеже и онлайн</h1>
+          <p class="subtitle">
+            Когда еда становится способом справиться с усталостью, тревогой или одиночеством, никакая диета не держится долго. Я помогаю разобраться, что на самом деле стоит за перееданием и срывами, — бережно, без подсчёта калорий и без стыда.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="cta-btn cta-trigger">
+              Записаться на бесплатное знакомство
+            </button>
+            <span class="trust-trigger">
+              20 минут онлайн — чтобы понять, подходим ли мы друг другу
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fade-section eating-section-shaded">
+      <div class="container">
+        <h2>Узнаёте себя?</h2>
+        <div class="grid-container eating-signs-grid">
+          {signs.map((item) => (
+            <div class="card eating-sign-card">
+              <span class="eating-sign-mark" aria-hidden="true"></span>
+              <p>{item}</p>
+            </div>
+          ))}
+        </div>
+        <div class="empathy-block">
+          <p>
+            Если что-то откликается — это не слабость характера и не отсутствие силы воли. Обычно так психика пытается справиться с тем, для чего пока не нашлось других способов.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="fade-section">
+      <div class="container eating-narrow">
+        <h2>Почему диеты не решают проблему</h2>
+        <div class="eating-prose">
+          <p>
+            Диета работает с тарелкой, а переедание чаще всего связано с чувствами: напряжением, которое некуда деть, усталостью, обидой, пустотой. Пока эти переживания остаются без внимания, еда продолжает выполнять свою работу — успокаивать, отвлекать, заполнять. Поэтому запреты обычно заканчиваются срывом, а срыв — новой волной вины.
+          </p>
+          <p>
+            В психологической работе мы не заменяем одни правила другими. Мы исследуем, в какие моменты и зачем вам нужна еда, учимся отличать физический голод от эмоционального и находить другие способы позаботиться о себе.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="fade-section eating-section-shaded">
+      <div class="container eating-approach-wrap">
+        <h2>Как я работаю</h2>
+        <p class="eating-section-lead">
+          Я гештальт-терапевт и прошла специализированный курс «Психология пищевого поведения» (140 часов). В работе опираюсь на то, что происходит с вами здесь и сейчас:
+        </p>
+        <div class="eating-approach-grid">
+          {approachItems.map((item) => (
+            <div class="card eating-approach-card">
+              <span class="eating-ring-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="8.5" stroke-dasharray="42 12" transform="rotate(-45 12 12)" />
+                </svg>
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="fade-section">
+      <div class="container eating-scope-wrap">
+        <h2>С чем я работаю — и с чем нет</h2>
+        <div class="eating-scope-grid">
+          <div class="eating-scope-card eating-scope-yes">
+            <h3>Работаю:</h3>
+            <ul class="eating-scope-list">
+              <li>эмоциональное и компульсивное переедание;</li>
+              <li>цикл «диета — срыв — вина»;</li>
+              <li>навязчивые мысли о еде и весе, жёсткий контроль питания;</li>
+              <li>сложные отношения с телом и внешностью.</li>
+            </ul>
+          </div>
+          <div class="eating-scope-card eating-scope-no">
+            <h3>Не беру без врача:</h3>
+            <ul class="eating-scope-list">
+              <li>тяжёлые формы анорексии и булимии, когда есть угроза здоровью, — в этом случае нужна помощь врача-психиатра, психологическая работа возможна параллельно с ней;</li>
+              <li>я не назначаю диеты, анализы и препараты — по этим вопросам направляю к врачам и нутрициологам.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fade-section eating-section-shaded">
+      <div class="container eating-narrow">
+        <h2>Мини-тест: еда помогает вам справляться с чувствами?</h2>
+        <div class="eating-test-card" id="eatingTest" data-tier="low">
+          <fieldset class="eating-test-fieldset">
+            <legend class="eating-test-legend">
+              Отметьте, что про вас (это не диагноз, а повод присмотреться к себе):
+            </legend>
+            <div class="eating-test-options">
+              {testQuestions.map((question, idx) => (
+                <label class="eating-test-option" for={`eating-test-q${idx + 1}`}>
+                  <input
+                    type="checkbox"
+                    id={`eating-test-q${idx + 1}`}
+                    name="eating-test"
+                    class="eating-test-checkbox"
+                  />
+                  <span>{question}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <div class="eating-test-result" id="eatingTestResult" role="status" aria-live="polite" aria-atomic="true">
+            <p>
+              <strong id="eatingTestRange">0–1:</strong>{' '}
+              <span id="eatingTestText">
+                похоже, еда не играет у вас роль главного утешения. Если что-то всё же беспокоит — можно прийти и поговорить.
+              </span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fade-section">
+      <div class="container">
+        <h2>Как проходит работа</h2>
+        <div class="steps-grid eating-steps-grid">
+          {steps.map((step) => (
+            <div class="step-item">
+              <div class="step-number">{step.number}</div>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* Distinct section id avoids home #pricing's 2x2 desktop rule so 3 cards sit in one balanced row */}
+    <section id="eating-pricing" class="fade-section eating-section-shaded">
+      <div class="container">
+        <h2>Стоимость</h2>
+        <div class="grid-container eating-pricing-grid">
+          {eatingTariffs.map((t) => (
+            <div class={t.accent ? 'pricing-card accent-card' : 'pricing-card'}>
+              {t.badge && <div class="price-badge">{t.badge}</div>}
+              <div class="price-header">
+                <h3>{t.title}</h3>
+                <span class="price">
+                  {t.oldPrice && (
+                    <>
+                      <s class="price-old">{t.oldPrice}</s>{' '}
+                    </>
+                  )}
+                  {t.price}
+                </span>
+              </div>
+              <p class="format">{t.format}</p>
+              <p>{t.descItalic ? <em>{t.description}</em> : t.description}</p>
+              <button
+                type="button"
+                class={t.accent ? 'cta-btn small cta-trigger' : 'cta-btn small outline cta-trigger'}
+              >
+                Записаться
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="fade-section">
+      <div class="container">
+        <h2>Частые вопросы</h2>
+        <div class="faq-list">
+          {faqEating.map((f) => (
+            <div class="faq-item">
+              <button type="button" class="faq-question">
+                <span>{f.question}</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>{f.answer}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="final-cta" class="fade-section">
+      <div class="container">
+        <div class="final-cta-content">
+          <h2>Еда не враг, и вы — не проект по исправлению.</h2>
+          <p>
+            Начните с 20-минутного знакомства: расскажете, что беспокоит, и вместе решим, как двигаться дальше.
+          </p>
+          <div class="eating-final-actions">
+            <button type="button" class="cta-btn cta-trigger">
+              Записаться на бесплатное знакомство
+            </button>
+            <a
+              href="https://t.me/Nastypsy"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="eating-final-tg"
+            >
+              Написать в Telegram
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+  <BookingModal />
+
+  {/* Pure client-side mini-test scoring: no network requests, no storage, guarded for safety */}
+  <script is:inline>
+    (() => {
+      const test = document.getElementById('eatingTest');
+      const rangeEl = document.getElementById('eatingTestRange');
+      const textEl = document.getElementById('eatingTestText');
+      if (!test || !rangeEl || !textEl) return;
+
+      const inputs = Array.from(test.querySelectorAll('input[type="checkbox"]'));
+      const tiers = [
+        {
+          max: 1,
+          key: 'low',
+          range: '0–1:',
+          text: 'похоже, еда не играет у вас роль главного утешения. Если что-то всё же беспокоит — можно прийти и поговорить.',
+        },
+        {
+          max: 3,
+          key: 'mid',
+          range: '2–3:',
+          text: 'иногда еда берёт на себя работу по успокоению. Это стоит исследовать, пока не стало привычным кругом.',
+        },
+        {
+          max: 5,
+          key: 'high',
+          range: '4–5:',
+          text: 'похоже, еда сейчас — один из главных способов справляться с чувствами. Это не ваша вина, и с этим можно работать. Начните с бесплатного знакомства.',
+        },
+      ];
+
+      const updateResult = () => {
+        const checkedCount = inputs.filter((input) => input.checked).length;
+        const tier = tiers.find((item) => checkedCount <= item.max) || tiers[tiers.length - 1];
+        rangeEl.textContent = tier.range;
+        textEl.textContent = tier.text;
+        test.dataset.tier = tier.key;
+      };
+
+      inputs.forEach((input) => input.addEventListener('change', updateResult));
+      updateResult();
+    })();
+  </script>
+</BaseLayout>

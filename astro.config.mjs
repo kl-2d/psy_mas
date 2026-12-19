@@ -13,8 +13,9 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      // privacy.html is noindex and must not be advertised
-      filter: (page) => !page.includes('/privacy'),
+      // privacy.html is noindex and must not be advertised;
+      // /pishchevoe-povedenie/ is an unapproved draft — remove when approved.
+      filter: (page) => !page.includes('/privacy') && !page.includes('/pishchevoe-povedenie'),
       // With build.format 'preserve' page URLs come without a trailing slash,
       // but pages live at /slug/ — normalize (files like .html are left alone).
       serialize(item) {

@@ -1733,3 +1733,379 @@ h1.hero-eyebrow {
     transform: none;
   }
 }
+
+/* ---------- mobile documents strip (home #about) ---------- */
+
+@media (max-width: 768px) {
+  /* Single-row snap carousel on phones; negative inline margin pulls the strip full-bleed
+     within the 92% container (4/92 = 4.35%) without triggering horizontal page overflow. */
+  #about .docs-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 4.35%;
+    margin-inline: -4.35%;
+    padding: 4px 4.35% 0.75rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* ~42% card width leaves a visible peek of the third card at 360–430px so scrollability is obvious */
+  #about .docs-grid .doc-item {
+    flex: 0 0 42%;
+    scroll-snap-align: start;
+  }
+}
+
+/* ---------- page: pishchevoe-povedenie ---------- */
+
+.eating-section-shaded {
+  background-color: var(--paper-shade);
+}
+
+.eating-narrow {
+  max-width: 760px;
+}
+
+.eating-approach-wrap,
+.eating-scope-wrap {
+  max-width: 960px;
+}
+
+.eating-hero-inner {
+  position: relative;
+}
+
+.eating-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 68ch;
+}
+
+.eating-hero-content h1 {
+  margin-bottom: 1.35rem;
+}
+
+.eating-hero-content .subtitle {
+  font-size: 1.1rem;
+  color: var(--muted);
+  max-width: 58ch;
+  margin-bottom: 2rem;
+}
+
+/* Decorative unfinished gestalt ring matching the home hero motif */
+.eating-hero-ring {
+  position: absolute;
+  top: -18px;
+  right: 0;
+  width: 220px;
+  aspect-ratio: 1;
+  z-index: 0;
+  color: var(--apricot);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.eating-hero-ring circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 264 47;
+  stroke-dashoffset: -20;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .eating-hero-ring circle {
+    animation: ring-draw 1.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+}
+
+.eating-sign-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.eating-sign-card p {
+  color: var(--ink);
+  font-size: 0.98rem;
+}
+
+/* Small open ring echo on each recognition card */
+.eating-sign-mark {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid var(--apricot);
+  border-radius: 50%;
+  border-top-color: transparent;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.eating-prose {
+  margin-top: 1.5rem;
+  padding-left: 1.5rem;
+  border-left: 3px solid var(--apricot);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.eating-prose p {
+  font-size: 1.04rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.eating-section-lead {
+  color: var(--muted);
+  font-size: 1.04rem;
+  max-width: 64ch;
+  margin-bottom: 2rem;
+}
+
+.eating-approach-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.eating-ring-badge {
+  display: inline-flex;
+  color: var(--pine);
+  margin-bottom: 0.85rem;
+}
+
+.eating-ring-badge svg {
+  width: 28px;
+  height: 28px;
+}
+
+.eating-scope-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.eating-scope-card {
+  border-radius: var(--radius);
+  padding: 2rem;
+}
+
+.eating-scope-yes {
+  background-color: var(--card);
+  border: 1.5px solid var(--pine);
+  box-shadow: var(--shadow-soft);
+}
+
+.eating-scope-no {
+  background-color: var(--paper-shade);
+  border: 1px solid var(--border);
+}
+
+.eating-scope-card h3 {
+  margin-bottom: 1rem;
+}
+
+.eating-scope-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.eating-scope-list li {
+  position: relative;
+  padding-left: 24px;
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+.eating-scope-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.48em;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--pine);
+  border-radius: 50%;
+}
+
+.eating-scope-no .eating-scope-list li::before {
+  border-color: var(--apricot);
+}
+
+/* Client-side self-check mini-test */
+.eating-test-card {
+  margin-top: 1.75rem;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.eating-test-fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.eating-test-legend {
+  width: 100%;
+  padding: 0;
+  font-size: 1rem;
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+  line-height: 1.55;
+}
+
+.eating-test-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.eating-test-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  min-height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background-color: var(--paper);
+  cursor: pointer;
+  transition: border-color var(--transition-smooth), background-color var(--transition-smooth);
+}
+
+.eating-test-option:hover {
+  border-color: var(--pine-soft);
+}
+
+.eating-test-option:has(input:checked) {
+  border-color: var(--pine);
+  background-color: var(--apricot-soft);
+}
+
+.eating-test-checkbox {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  margin-top: 0.1rem;
+  accent-color: var(--pine);
+  cursor: pointer;
+}
+
+.eating-test-result {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: 14px;
+  background-color: var(--paper-shade);
+  border-left: 4px solid var(--border);
+  transition: border-color var(--transition-smooth), background-color var(--transition-smooth);
+}
+
+.eating-test-card[data-tier="mid"] .eating-test-result {
+  border-left-color: var(--apricot);
+  background-color: var(--apricot-soft);
+}
+
+.eating-test-card[data-tier="high"] .eating-test-result {
+  border-left-color: var(--pine);
+  background-color: var(--apricot-soft);
+}
+
+.eating-test-result strong {
+  color: var(--pine-deep);
+}
+
+@media (min-width: 960px) {
+  /* Keep 3 steps and 3 tariffs in single balanced desktop rows once cards have room to breathe */
+  .eating-steps-grid,
+  .eating-pricing-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.eating-final-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15rem;
+  flex-wrap: wrap;
+}
+
+.eating-final-tg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.85rem 1.7rem;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-radius: var(--radius-pill);
+  color: #fff;
+  font-weight: 600;
+  transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+}
+
+.eating-final-tg:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: #fff;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .eating-hero-content h1 {
+    font-size: clamp(1.65rem, 6.8vw, 2.1rem);
+    line-height: 1.18;
+    margin-bottom: 0.85rem;
+  }
+
+  .eating-hero-content .subtitle {
+    font-size: 0.96rem;
+    line-height: 1.55;
+    margin-bottom: 1.25rem;
+  }
+
+  .eating-hero-ring {
+    width: 130px;
+    top: -12px;
+    right: -20px;
+    opacity: 0.35;
+  }
+
+  .eating-prose {
+    padding-left: 1.1rem;
+  }
+
+  .eating-approach-grid,
+  .eating-scope-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .eating-scope-card,
+  .eating-test-card {
+    padding: 1.4rem;
+  }
+
+  .eating-test-option {
+    padding: 0.75rem 0.85rem;
+  }
+
+  .eating-final-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .eating-final-actions .cta-btn,
+  .eating-final-tg {
+    width: 100%;
+    text-align: center;
+  }
+}
