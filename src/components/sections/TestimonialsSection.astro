@@ -1,0 +1,69 @@
+---
+// Client testimonials + verified platforms strip; cards become a horizontal scroll-snap strip on <=768px.
+interface Props {
+  mobileStrip?: boolean;
+  shaded?: boolean;
+}
+const { mobileStrip = true, shaded = true } = Astro.props;
+---
+<section id="testimonials" class:list={['fade-section', { 'section-shaded': shaded }]}>
+  <div class="container">
+    <h2>Отзывы клиентов</h2>
+    <p class="section-subtitle text-center">
+      Реальные истории людей, которым удалось найти в себе опору
+    </p>
+    <div class:list={['testimonials-grid', { 'mobile-strip': mobileStrip }]}>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">
+          «Анастасия помогла мне увидеть то, что я прятала от себя годами.
+          Без давления, без осуждения — просто была рядом. Впервые
+          чувствую, что имею право на свои чувства.»
+        </p>
+        <div class="testimonial-author">
+          <span class="author-name">Анна, 32 года</span>
+          <a href="https://www.b17.ru/maculskaya/" target="_blank" rel="noopener noreferrer"
+            class="author-source">читать на B17.ru →</a>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">
+          «Пришла с запросом по тревожности. Через несколько сессий стала
+          понимать, откуда она берётся. Не скажу, что тревога исчезла, но
+          я научилась с ней жить и замечать её.»
+        </p>
+        <div class="testimonial-author">
+          <span class="author-name">Екатерина, 28 лет</span>
+          <a href="https://psy-chat.ru/therapist/anastasija-maculskaja" target="_blank" rel="noopener noreferrer"
+            class="author-source">читать на Psy-Chat →</a>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">
+          «Работа с МАК-картами оказалась удивительно точной. Анастасия —
+          чуткий специалист, который умеет слышать. Рекомендую всем, кто
+          ищет бережного терапевта.»
+        </p>
+        <div class="testimonial-author">
+          <span class="author-name">Мария, 35 лет</span>
+          <a href="https://profi.ru/profile/MatsulskayaAV2/" target="_blank" rel="noopener noreferrer"
+            class="author-source">читать на Profi.ru →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="platforms-strip">
+      <span class="platforms-strip-label">Анкеты и подтверждённые отзывы на проверенных площадках:</span>
+      <div class="platforms-strip-links">
+        <a href="https://www.b17.ru/maculskaya/" target="_blank" rel="noopener noreferrer"
+          class="platform-card">B17.ru</a>
+        <a href="https://psy-chat.ru/therapist/anastasija-maculskaja" target="_blank" rel="noopener noreferrer"
+          class="platform-card">Psy-Chat <span class="platform-rating">5,0 ★ · 34 отзыва</span></a>
+        <a href="https://profi.ru/profile/MatsulskayaAV2/" target="_blank" rel="noopener noreferrer"
+          class="platform-card">Profi.ru</a>
+      </div>
+    </div>
+  </div>
+</section>

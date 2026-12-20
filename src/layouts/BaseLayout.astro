@@ -1,13 +1,13 @@
 ---
 // Shared <head> + body shell. Pages compose Header / Footer / BookingModal themselves.
-import MobileCtaBar from '../components/MobileCtaBar.astro';
+import MobileTabBar from '../components/MobileTabBar.astro';
 interface Props {
   title: string;
   /** Absolute canonical URL */
   canonical: string;
   description?: string;
   noindex?: boolean;
-  /** Load /script.js (modal, FAQ, lightbox, form). Off for static legal pages. */
+  /** Load /script.js (modal, FAQ, lightbox, form) and mobile tab bar. Off for static legal pages. */
   script?: boolean;
 }
 const { title, canonical, description, noindex = false, script = true } = Astro.props;
@@ -39,10 +39,12 @@ const { title, canonical, description, noindex = false, script = true } = Astro.
     {description && <meta name="description" content={description} />}
     <slot name="head" />
   </head>
-  <body>
+  <body class={script ? 'has-tab-bar' : undefined}>
+    {/* has-tab-bar adds mobile bottom padding so the fixed tab bar never covers the footer.
+        Comment must stay inside <body>: between </head> and <body> Astro drops the body tag. */}
     <slot />
     {/* Skip on static legal pages (script={false}) that have no modal or /script.js */}
-    {script && <MobileCtaBar />}
+    {script && <MobileTabBar />}
     {script && <script is:inline src="/script.js"></script>}
   </body>
 </html>

@@ -1,0 +1,62 @@
+---
+// "Мой подход к работе" section used on /obo-mne/.
+interface Props {
+  shaded?: boolean;
+}
+const { shaded = false } = Astro.props;
+---
+<section id="approach" class:list={['fade-section', { 'section-shaded': shaded }]}>
+  <div class="container">
+    <div class="approach-content">
+      <h2>Мой подход к работе</h2>
+      <blockquote class="philosophy-quote">
+        «Психолог — это не тот, кто говорит, как правильно. Это тот, кто
+        идёт рядом, когда ты выбираешь идти к себе.»
+      </blockquote>
+
+      <div class="approach-grid">
+        <div class="approach-item">
+          <span class="approach-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+              <circle cx="12" cy="12" r="8.5" stroke-dasharray="42 12" transform="rotate(-45 12 12)" />
+            </svg>
+          </span>
+          <h3>Гештальт-подход</h3>
+          <p>
+            Опираюсь на недирективность. Здесь не будет давления, спешки и
+            универсальных советов формата «как надо».
+          </p>
+        </div>
+        <div class="approach-item">
+          <span class="approach-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M12 21v-8" />
+              <path d="M12 13c0-4 2.5-6.5 6.5-6.5 0 4-2.5 6.5-6.5 6.5z" />
+              <path d="M12 15c0-3-2-5-5-5 0 3 2 5 5 5z" />
+            </svg>
+          </span>
+          <h3>Принятие без условий</h3>
+          <p>
+            Терапия — это не линейный процесс. Бывают шаги назад, бывает
+            сопротивление. Это абсолютно нормально.
+          </p>
+        </div>
+        <div class="approach-item">
+          <span class="approach-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="4" y="5" width="10" height="14" rx="2" />
+              <path d="M14.5 7.5l3.4 1a2 2 0 0 1 1.4 2.5l-2.4 8.2a2 2 0 0 1-2.5 1.4l-3-.9" />
+            </svg>
+          </span>
+          <h3>Метафорические карты (МАК)</h3>
+          <p>
+            Безопасный проективный инструмент, помогающий бережно обходить
+            психологические защиты и находить слова там, где они теряются.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

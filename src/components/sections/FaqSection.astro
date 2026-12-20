@@ -1,0 +1,39 @@
+---
+// Shared FAQ accordion rendered from src/data/faq.ts:
+// first 3 items + link on / (teaser), all items on /voprosy/ (full).
+import { faq } from '../../data/faq';
+
+interface Props {
+  mode: 'teaser' | 'full';
+  headingTag?: 'h1' | 'h2';
+  shaded?: boolean;
+  firstSection?: boolean;
+}
+const { mode, headingTag = 'h2', shaded = false, firstSection = false } = Astro.props;
+const isFull = mode === 'full';
+const Heading = headingTag;
+const items = isFull ? faq : faq.slice(0, 3);
+---
+<section id="faq" class:list={['fade-section', { 'section-shaded': shaded, 'subpage-first-section': firstSection }]}>
+  <div class="container">
+    <Heading>Частые вопросы</Heading>
+    <div class="faq-list">
+      {items.map((f) => (
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>{f.question}</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>{f.answer}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+    {!isFull && (
+      <div class="section-more-wrap faq-more-wrap">
+        <a href="/voprosy/" class="section-more-link">Все вопросы →</a>
+      </div>
+    )}
+  </div>
+</section>

@@ -1,0 +1,53 @@
+---
+// Shared "Как проходит работа" steps section used on both / (horizontal mobile strip) and /ceny/.
+interface Props {
+  mobileStrip?: boolean;
+  shaded?: boolean;
+}
+const { mobileStrip = false, shaded = false } = Astro.props;
+---
+<section id="how-it-works" class:list={['fade-section', { 'section-shaded': shaded }]}>
+  <div class="container">
+    <h2>Как проходит работа</h2>
+    <div class:list={['steps-grid', { 'mobile-strip': mobileStrip }]}>
+      <div class="step-item">
+        <div class="step-number">1</div>
+        <h3>Заявка</h3>
+        <p>
+          Вы оставляете заявку на сайте или пишете напрямую в Telegram — мы
+          договариваемся об удобном времени.
+        </p>
+      </div>
+      <div class="step-item">
+        <div class="step-number">2</div>
+        <h3>Бесплатное знакомство</h3>
+        <p>
+          20-минутная ознакомительная сессия: вы рассказываете, что привело
+          вас, я помогаю сформулировать запрос, и мы проясняем, работаю
+          ли я с ним.
+        </p>
+      </div>
+      <div class="step-item">
+        <div class="step-number">3</div>
+        <h3>Регулярные сессии</h3>
+        <p>
+          Встречи по 55 минут, обычно раз в неделю — онлайн или очно в
+          Воронеже. Первые 4–5 встреч — настройка и знакомство, 10–15 —
+          работа с конкретным запросом, от 20 — глубинная работа.
+        </p>
+      </div>
+      <div class="step-item">
+        <div class="step-number">4</div>
+        <h3>В вашем темпе</h3>
+        <p>
+          Без давления и спешки. Бывают шаги назад и сопротивление — это
+          нормальная часть процесса, мы проходим её вместе.
+        </p>
+      </div>
+    </div>
+    <blockquote class="philosophy-quote steps-quote">
+      «Человек может понять и увидеть себя только в контакте с другим
+      человеком.»
+    </blockquote>
+  </div>
+</section>

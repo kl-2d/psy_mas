@@ -1,0 +1,160 @@
+---
+// Shared About section: teaser mode on / (first 3 qualifications + link), full mode on /obo-mne/.
+interface Props {
+  mode: 'teaser' | 'full';
+  shaded?: boolean;
+  heading?: string;
+}
+const { mode, shaded = false, heading } = Astro.props;
+const isFull = mode === 'full';
+const resolvedHeading = heading ?? (isFull ? 'Квалификация' : 'Обо мне');
+
+// Single source of truth for qualification items so home teaser and /obo-mne/ stay verbatim in sync.
+const qualifications = [
+  {
+    lead: 'Два диплома о профессиональной переподготовке',
+    text: ' — «Консультативная психология» (Институт прикладной психологии в социальной сфере, 1610 часов) и «Психология» (МГЭУ, 504 часа).',
+  },
+  {
+    lead: 'Высшее образование:',
+    text: ' в настоящее время получаю высшее психологическое образование в Московском гуманитарно-экономическом институте (МГЭИ).',
+  },
+  {
+    lead: 'Гештальт-терапевт',
+    text: ' — Московский Гештальт Институт: 1-я ступень (180 часов) пройдена, заканчиваю 2-ю ступень. Специализации «Психоанализ в работе гештальт-терапевта» и «Психология пищевого поведения» (по 140 часов).',
+  },
+  {
+    lead: 'Личная терапия и супервизия:',
+    text: ' с 2021 года прохожу личную и групповую терапию, регулярную супервизию.',
+  },
+  {
+    lead: 'Дополнительно:',
+    text: ' сексология в психологическом консультировании (144 часа), метафорические ассоциативные карты, зимние и летний гештальт-интенсивы 2025–2026, участие в профессиональных конференциях.',
+  },
+  {
+    lead: 'Опыт практической работы:',
+    text: ' более 4 лет, более 250 успешно завершённых обращений.',
+  },
+];
+
+// Root-relative /src/certs/ paths are required so images and lightbox work on /obo-mne/ as well as /.
+const documents = [
+  {
+    href: '/src/certs/diploma-consult-1610.webp',
+    thumb: '/src/certs/diploma-consult-1610-thumb.webp',
+    alt: 'Диплом о профессиональной переподготовке — Консультативная психология, 1610 часов',
+    caption: 'Диплом — консультативная психология, 1610 ч (2022)',
+  },
+  {
+    href: '/src/certs/diploma-psy-504.webp',
+    thumb: '/src/certs/diploma-psy-504-thumb.webp',
+    alt: 'Диплом о профессиональной переподготовке — Психология, 504 часа',
+    caption: 'Диплом — психология, 504 ч (2024)',
+  },
+  {
+    href: '/src/certs/cert-mgi-stage1.webp',
+    thumb: '/src/certs/cert-mgi-stage1-thumb.webp',
+    alt: 'Сертификат МГИ — 1-я ступень, 180 часов',
+    caption: 'МГИ, 1-я ступень — 180 ч (2024)',
+  },
+  {
+    href: '/src/certs/cert-psychoanalysis.webp',
+    thumb: '/src/certs/cert-psychoanalysis-thumb.webp',
+    alt: 'Сертификат спецкурса «Психоанализ в работе гештальт-терапевта», 140 часов',
+    caption: 'Психоанализ в гештальт-терапии — 140 ч (2025)',
+  },
+  {
+    href: '/src/certs/cert-eating-behavior.webp',
+    thumb: '/src/certs/cert-eating-behavior-thumb.webp',
+    alt: 'Сертификат спецкурса «Психология пищевого поведения», 140 часов',
+    caption: 'Психология пищевого поведения — 140 ч (2026)',
+  },
+  {
+    href: '/src/certs/cert-sexology.webp',
+    thumb: '/src/certs/cert-sexology-thumb.webp',
+    alt: 'Удостоверение о повышении квалификации — Сексология в психологическом консультировании, 144 часа',
+    caption: 'Сексология в консультировании — 144 ч (2023)',
+  },
+  {
+    href: '/src/certs/cert-mak-conf.webp',
+    thumb: '/src/certs/cert-mak-conf-thumb.webp',
+    alt: 'Сертификат конференции по метафорическим ассоциативным картам',
+    caption: 'Конференция по МАК (2023)',
+  },
+  {
+    href: '/src/certs/cert-intensive-2025.webp',
+    thumb: '/src/certs/cert-intensive-2025-thumb.webp',
+    alt: 'Сертификат зимнего гештальт-интенсива, 2025',
+    caption: 'Зимний гештальт-интенсив МГИ (2025)',
+  },
+  {
+    href: '/src/certs/cert-intensive-2026.webp',
+    thumb: '/src/certs/cert-intensive-2026-thumb.webp',
+    alt: 'Сертификат зимнего гештальт-интенсива, 2026',
+    caption: 'Зимний гештальт-интенсив МГИ (2026)',
+  },
+  {
+    href: '/src/certs/cert-intensive-summer-2026.webp',
+    thumb: '/src/certs/cert-intensive-summer-2026-thumb.webp',
+    alt: 'Сертификат летнего интенсива «Дорога встреч», 2026',
+    caption: 'Летний интенсив «Дорога встреч» (2026)',
+  },
+];
+
+const visibleQualifications = isFull ? qualifications : qualifications.slice(0, 3);
+---
+<section id="about" class:list={['fade-section', { 'section-shaded': shaded }]}>
+  <div class="container about-container">
+    <div class="about-text">
+      <h2>{resolvedHeading}</h2>
+      <ul>
+        {visibleQualifications.map((item) => (
+          <li>
+            <strong>{item.lead}</strong>{item.text}
+          </li>
+        ))}
+      </ul>
+
+      {!isFull && (
+        <div class="section-more-wrap">
+          <a href="/obo-mne/" class="section-more-link">Подробнее обо мне и документы →</a>
+        </div>
+      )}
+
+      {isFull && (
+        <>
+          <div class="docs-block">
+            <h3>Документы об образовании</h3>
+            <p class="docs-note">Нажмите на документ, чтобы рассмотреть.</p>
+            <div class="docs-grid">
+              {documents.map((doc) => (
+                <figure class="doc-item">
+                  <a href={doc.href} class="doc-link">
+                    <img src={doc.thumb} loading="lazy" alt={doc.alt} />
+                  </a>
+                  <figcaption>{doc.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+
+          <div class="restrictions">
+            <h3>Границы моей компетенции</h3>
+            <p>
+              Создание безопасного пространства требует честности. Я не
+              работаю с:
+            </p>
+            <ul>
+              <li>
+                Детьми младше 14 лет (работаю со взрослыми и подростками от 14
+                лет).
+              </li>
+              <li>Химическими и нехимическими зависимостями.</li>
+              <li>Тяжелыми психиатрическими диагнозами.</li>
+            </ul>
+          </div>
+        </>
+      )}
+    </div>
+  </div>
+</section>

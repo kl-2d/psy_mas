@@ -1,0 +1,96 @@
+---
+// "С чем я работаю" section for the home page; switches to a horizontal scroll-snap strip on <=768px.
+interface Props {
+  mobileStrip?: boolean;
+  shaded?: boolean;
+}
+const { mobileStrip = true, shaded = true } = Astro.props;
+---
+<section id="problems" class:list={['fade-section', { 'section-shaded': shaded }]}>
+  <div class="container">
+    <h2>Возможно, сейчас вы чувствуете...</h2>
+    <div class:list={['grid-container', { 'mobile-strip': mobileStrip }]}>
+      <div class="card">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 12c0-1.2 1.8-1.2 1.8 0 0 2-3.6 2-3.6 0 0-3.4 5.4-3.4 5.4 0 0 4.6-7.2 4.6-7.2 0 0-5.8 9-5.8 9 0" />
+          </svg>
+        </div>
+        <h3>Тревожность и страхи</h3>
+        <p>Внутреннее напряжение, мешающее жить полноценно и спокойно.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="9" r="5.5" />
+            <path d="M12 14.5V21M9.5 21h5" />
+          </svg>
+        </div>
+        <h3>Проблемы с самооценкой</h3>
+        <p>
+          Обесценивание себя, неуверенность и зависимость от чужого
+          мнения.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M9 8.5 7.2 6.7a3.8 3.8 0 0 0-5.4 5.4L3.6 13.9" />
+            <path d="M15 15.5l1.8 1.8a3.8 3.8 0 0 0 5.4-5.4L20.4 10.1" />
+            <path d="M13.6 7.5l.7-2.2M16.5 10.4l2.2-.7" />
+          </svg>
+        </div>
+        <h3>Токсичные отношения</h3>
+        <p>
+          Абьюз, созависимость, сложность в установлении личных границ.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 3.5c2.3 2.8 4.8 5.3 4.8 8.4a4.8 4.8 0 0 1-9.6 0c0-1.4.5-2.7 1.3-4 .8.9 1.5 1.4 2 1.4-.3-1.9.3-4 1.5-5.8z" />
+            <path d="M5 20.5h14" />
+          </svg>
+        </div>
+        <h3>Эмоциональное выгорание</h3>
+        <p>Потеря сил, хроническая усталость и отсутствие радости.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M4 12h16a8 8 0 0 1-16 0z" />
+            <path d="M9.5 8c0-1.5 1-1.5 1-3M14.5 8c0-1.5 1-1.5 1-3" />
+          </svg>
+        </div>
+        <h3>Расстройства пищевого поведения (РПП)</h3>
+        <p>Сложные отношения с едой и собственным телом.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M6.5 18a4.5 4.5 0 1 1 .8-8.9A6 6 0 0 1 19 11.2 3.5 3.5 0 0 1 18 18z" />
+          </svg>
+        </div>
+        <h3>Подавленные эмоции</h3>
+        <p>Гнев, вина, сильная обида и кризис смыслов.</p>
+      </div>
+    </div>
+    <p class="topics-more">
+      А также: расставания и разводы, семейные конфликты, одиночество,
+      горевание и утрата, экзистенциальные вопросы, трудности в общении,
+      карьера и отношения с деньгами.
+    </p>
+    <div class="empathy-block">
+      <p>
+        <em>Я не тороплю — мы двигаемся в вашем темпе. Я знаю, как бывает
+          тяжело, и умею быть рядом.</em>
+      </p>
+    </div>
+  </div>
+</section>

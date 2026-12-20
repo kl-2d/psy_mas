@@ -77,9 +77,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 };
 
                 requestAnimationFrame(scrollAnimation);
-
-                // Закрыть мобильное меню при клике на ссылку
-                closeMobileMenu();
             }
         });
     });
@@ -105,59 +102,34 @@ document.addEventListener('DOMContentLoaded', () => {
         sectionObserver.observe(section);
     });
 
-    // 3. Бургер-меню
-    const burgerBtn = document.getElementById('burgerBtn');
-    const mainNav = document.getElementById('mainNav');
-
-    // Создаём оверлей для мобильного меню
-    const mobileOverlay = document.createElement('div');
-    mobileOverlay.classList.add('mobile-overlay');
-    document.body.appendChild(mobileOverlay);
-
-    const openMobileMenu = () => {
-        burgerBtn.classList.add('is-active');
-        mainNav.classList.add('is-open');
-        mobileOverlay.classList.add('is-visible');
-        document.body.style.overflow = 'hidden';
-        updateMobileCtaBar();
-    };
-
-    const closeMobileMenu = () => {
-        burgerBtn.classList.remove('is-active');
-        mainNav.classList.remove('is-open');
-        mobileOverlay.classList.remove('is-visible');
-        document.body.style.overflow = '';
-        updateMobileCtaBar();
-    };
-
-    burgerBtn.addEventListener('click', () => {
-        if (mainNav.classList.contains('is-open')) {
-            closeMobileMenu();
-        } else {
-            openMobileMenu();
-        }
-    });
-
-    mobileOverlay.addEventListener('click', closeMobileMenu);
-
-    // 4. Логика модального окна
+    // 3. Логика модального окна и видимость нижней мобильной панели
     const modalOverlay = document.getElementById('modalOverlay');
     const modalClose = document.getElementById('modalClose');
     const ctaTriggers = document.querySelectorAll('.cta-trigger');
+    const mobileTabBar = document.getElementById('mobileTabBar');
+
+    // Bottom tab bar stays visible on phones except while modal or lightbox covers the screen
+    const updateMobileTabBar = () => {
+        if (!mobileTabBar) return;
+        const modalOpen = modalOverlay ? modalOverlay.classList.contains('is-open') : false;
+        const lightboxOpen = Boolean(document.querySelector('.lightbox.is-open'));
+        const shouldHide = modalOpen || lightboxOpen;
+        mobileTabBar.classList.toggle('is-hidden', shouldHide);
+        mobileTabBar.setAttribute('aria-hidden', String(shouldHide));
+    };
 
     const openModal = () => {
-        closeMobileMenu();
         if (!modalOverlay) return;
         modalOverlay.classList.add('is-open');
         document.body.style.overflow = 'hidden';
-        updateMobileCtaBar();
+        updateMobileTabBar();
     };
 
     const closeModal = () => {
         if (!modalOverlay) return;
         modalOverlay.classList.remove('is-open');
         document.body.style.overflow = '';
-        updateMobileCtaBar();
+        updateMobileTabBar();
     };
 
     ctaTriggers.forEach(btn => {
@@ -180,11 +152,10 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             closeModal();
-            closeMobileMenu();
         }
     });
 
-    // 5. Toast-уведомление (вместо alert)
+    // 4. Toast-уведомление (вместо alert)
     const toast = document.getElementById('toast');
 
     const showToast = (message) => {
@@ -198,7 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 4000);
     };
 
-    // 6. Обработка отправки формы
+    // 5. Обработка отправки формы
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
@@ -234,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 7. FAQ аккордеон
+    // 6. FAQ аккордеон
     const faqItems = document.querySelectorAll('.faq-item');
     faqItems.forEach(item => {
         const question = item.querySelector('.faq-question');
@@ -251,37 +222,39 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 8. Кнопка «Наверх»
+    // 7. Кнопка «Наверх» (desktop only; hidden via CSS on mobile)
     const scrollTopBtn = document.getElementById('scrollTopBtn');
 
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 500) {
-            scrollTopBtn.classList.add('is-visible');
-        } else {
-            scrollTopBtn.classList.remove('is-visible');
-        }
-    }, { passive: true });
-
-    scrollTopBtn.addEventListener('click', () => {
-        const startPosition = window.scrollY;
-        const duration = 800;
-        let start = null;
-
-        const easeOut = (t) => 1 - Math.pow(1 - t, 3);
-
-        const scrollUp = (currentTime) => {
-            if (start === null) start = currentTime;
-            const progress = Math.min((currentTime - start) / duration, 1);
-            window.scrollTo(0, startPosition * (1 - easeOut(progress)));
-            if (progress < 1) {
-                requestAnimationFrame(scrollUp);
+    if (scrollTopBtn) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollTopBtn.classList.add('is-visible');
+            } else {
+                scrollTopBtn.classList.remove('is-visible');
             }
-        };
+        }, { passive: true });
 
-        requestAnimationFrame(scrollUp);
-    });
+        scrollTopBtn.addEventListener('click', () => {
+            const startPosition = window.scrollY;
+            const duration = 800;
+            let start = null;
 
-    // 9. Лайтбокс для документов об образовании
+            const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+
+            const scrollUp = (currentTime) => {
+                if (start === null) start = currentTime;
+                const progress = Math.min((currentTime - start) / duration, 1);
+                window.scrollTo(0, startPosition * (1 - easeOut(progress)));
+                if (progress < 1) {
+                    requestAnimationFrame(scrollUp);
+                }
+            };
+
+            requestAnimationFrame(scrollUp);
+        });
+    }
+
+    // 8. Лайтбокс для документов об образовании
     const docLinks = document.querySelectorAll('.doc-link');
     if (docLinks.length) {
         const lightbox = document.createElement('div');
@@ -299,14 +272,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 lightboxImg.alt = link.querySelector('img')?.alt || '';
                 lightbox.classList.add('is-open');
                 document.body.style.overflow = 'hidden';
-                updateMobileCtaBar();
+                updateMobileTabBar();
             });
         });
 
         const closeLightbox = () => {
             lightbox.classList.remove('is-open');
             document.body.style.overflow = '';
-            updateMobileCtaBar();
+            updateMobileTabBar();
         };
         lightbox.addEventListener('click', closeLightbox);
         document.addEventListener('keydown', (e) => {
@@ -314,50 +287,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 10. Динамический год в копирайте
+    // 9. Динамический год в копирайте
     const yearEl = document.getElementById('currentYear');
     if (yearEl) {
         yearEl.textContent = new Date().getFullYear();
     }
 
-    // 11. Sticky mobile CTA bar visibility (hidden on hero, footer, modal, lightbox, menu)
-    const mobileCtaBar = document.getElementById('mobileCtaBar');
-    const heroEl = document.getElementById('hero');
-    const heroTarget = (heroEl && heroEl.querySelector('.cta-trigger')) || heroEl;
-    // Subpages without a hero show the bar immediately until footer/overlay hides it
-    let heroCtaPassed = !heroTarget;
-    let footerVisible = false;
-
-    function updateMobileCtaBar() {
-        if (!mobileCtaBar) return;
-        const modalOpen = modalOverlay ? modalOverlay.classList.contains('is-open') : false;
-        const lightboxOpen = Boolean(document.querySelector('.lightbox.is-open'));
-        const menuOpen = mainNav ? mainNav.classList.contains('is-open') : false;
-        const shouldShow = heroCtaPassed && !footerVisible && !modalOpen && !lightboxOpen && !menuOpen;
-        mobileCtaBar.classList.toggle('is-visible', shouldShow);
-        mobileCtaBar.setAttribute('aria-hidden', String(!shouldShow));
-    }
-
-    if (mobileCtaBar) {
-        if (heroTarget) {
-            // Offset by the 68px sticky header so the bar appears once the hero CTA slides behind it
-            const heroObserver = new IntersectionObserver((entries) => {
-                const entry = entries[0];
-                heroCtaPassed = !entry.isIntersecting && entry.boundingClientRect.top < 68;
-                updateMobileCtaBar();
-            }, { rootMargin: '-68px 0px 0px 0px', threshold: 0 });
-            heroObserver.observe(heroTarget);
-        }
-
-        const footerEl = document.querySelector('footer');
-        if (footerEl) {
-            const footerObserver = new IntersectionObserver((entries) => {
-                footerVisible = entries[0].isIntersecting;
-                updateMobileCtaBar();
-            }, { threshold: 0 });
-            footerObserver.observe(footerEl);
-        }
-
-        updateMobileCtaBar();
-    }
+    updateMobileTabBar();
 });

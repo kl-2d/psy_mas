@@ -38,3 +38,6 @@
 
 ## Страницы
 - Главная: https://matsulskaya.ru/
+- Обо мне и квалификация: https://matsulskaya.ru/obo-mne/
+- Форматы работы и стоимость: https://matsulskaya.ru/ceny/
+- Частые вопросы: https://matsulskaya.ru/voprosy/

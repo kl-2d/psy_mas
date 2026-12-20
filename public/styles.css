@@ -41,7 +41,7 @@ html {
 }
 
 body {
-  /* off-canvas mobile nav lives at translateX(100%) — clip its overflow */
+  /* clip decorative rings and full-bleed horizontal scroll-snap strips */
   overflow-x: clip;
   font-family: var(--font-body);
   font-size: 1rem;
@@ -107,6 +107,61 @@ a:hover {
 
 section {
   padding: 88px 0;
+}
+
+.section-shaded {
+  background-color: var(--paper-shade);
+}
+
+/* Subpage top H1 block and first-section spacing */
+.page-intro {
+  padding: 56px 0 0;
+}
+
+.page-intro + section {
+  padding-top: 32px;
+}
+
+.subpage-first-section {
+  padding-top: 56px;
+}
+
+/* Home teaser links pointing to dedicated detail pages */
+.section-more-wrap {
+  margin-top: 1.5rem;
+}
+
+.faq-more-wrap {
+  max-width: 760px;
+  margin: 1.5rem auto 0;
+}
+
+.section-more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--pine);
+  border-bottom: 1.5px solid var(--apricot);
+  padding: 0.25rem 0;
+  transition: color var(--transition-smooth), border-color var(--transition-smooth);
+}
+
+.section-more-link:hover {
+  color: var(--pine-deep);
+  border-bottom-color: var(--pine);
+}
+
+.section-teaser-actions {
+  max-width: 860px;
+  margin: 1.75rem auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
 }
 
 .text-center {
@@ -180,38 +235,32 @@ section {
   color: var(--pine);
 }
 
-.burger {
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  width: 44px;
-  height: 44px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  align-items: center;
+.nav a[aria-current="page"] {
+  color: var(--pine);
+  font-weight: 600;
+  position: relative;
 }
 
-.burger span {
-  display: block;
-  width: 22px;
+.nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
   height: 2px;
-  background-color: var(--ink);
+  background-color: var(--apricot);
   border-radius: 2px;
-  transition: transform var(--transition-smooth), opacity var(--transition-smooth);
 }
 
-.burger.is-active span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
-}
+/* Keep the 4-item desktop nav on one row between 769px and 960px */
+@media (max-width: 960px) {
+  .logo {
+    font-size: 1.1rem;
+  }
 
-.burger.is-active span:nth-child(2) {
-  opacity: 0;
-}
-
-.burger.is-active span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
+  .nav {
+    gap: 1.15rem;
+  }
 }
 
 /* ---------- buttons ---------- */
@@ -510,10 +559,6 @@ h1.hero-eyebrow {
 
 /* ---------- how it works ---------- */
 
-#how-it-works {
-  background-color: var(--paper-shade);
-}
-
 .steps-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -690,6 +735,12 @@ h1.hero-eyebrow {
   border-radius: var(--radius);
 }
 
+/* Keep contrast when #about sits on a shaded band (/obo-mne/) */
+.section-shaded .restrictions {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+}
+
 .restrictions h3 {
   margin-bottom: 0.75rem;
 }
@@ -792,11 +843,84 @@ h1.hero-eyebrow {
   font-size: 0.95rem;
 }
 
-/* ---------- testimonials ---------- */
-
-#testimonials {
-  background-color: var(--paper-shade);
+/* Compact pricing teaser list on the home page */
+.pricing-compact-list {
+  list-style: none;
+  max-width: 860px;
+  margin: 2rem auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
+
+.pricing-compact-item {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.05rem 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pricing-compact-item.is-accent {
+  border: 1.5px solid var(--pine);
+  box-shadow: var(--shadow-soft);
+}
+
+.pricing-compact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.pricing-compact-title {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.pricing-compact-format {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.pricing-compact-price {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.pricing-note {
+  margin-top: 1.5rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+  max-width: 860px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+@media (max-width: 540px) {
+  /* Stack price under format on narrow phones so struck-through old prices never wrap awkwardly */
+  .pricing-compact-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    padding: 0.95rem 1.1rem;
+  }
+
+  .pricing-compact-price {
+    font-size: 1.15rem;
+  }
+}
+
+/* ---------- testimonials ---------- */
 
 .testimonials-grid {
   display: grid;
@@ -1319,13 +1443,20 @@ h1.hero-eyebrow {
   border-radius: var(--radius-pill);
   padding: 0.9rem 1.6rem;
   box-shadow: var(--shadow-lift);
-  transition: transform var(--transition-smooth);
+  /* visibility (delayed on hide) guarantees the off-screen toast never peeks out,
+     whatever bottom offset / safe-area inset a breakpoint applies */
+  visibility: hidden;
+  transition: transform var(--transition-smooth), visibility 0s linear 0.6s;
   z-index: 200;
+  /* left:50% would otherwise shrink-to-fit it into half the viewport width */
+  width: max-content;
   max-width: min(480px, 92vw);
 }
 
 .toast.is-visible {
   transform: translate(-50%, 0);
+  visibility: visible;
+  transition: transform var(--transition-smooth), visibility 0s;
 }
 
 .toast-content {
@@ -1432,61 +1563,14 @@ h1.hero-eyebrow {
 
 /* ---------- mobile ---------- */
 
-/* Hidden above 768px so desktop layout stays completely untouched */
-.mobile-cta-bar {
+/* Hidden above 768px so desktop layout keeps the top menu untouched */
+.mobile-tab-bar {
   display: none;
-}
-
-.mobile-overlay {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(34, 48, 43, 0.45);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity var(--transition-smooth), visibility var(--transition-smooth);
-  z-index: 60;
-}
-
-.mobile-overlay.is-visible {
-  opacity: 1;
-  visibility: visible;
 }
 
 @media (max-width: 860px) {
   section {
     padding: 64px 0;
-  }
-
-  .burger {
-    display: flex;
-    position: relative;
-    z-index: 80;
-  }
-
-  .nav {
-    position: fixed;
-    top: 0;
-    right: 0;
-    height: 100dvh;
-    width: min(320px, 82vw);
-    background-color: var(--paper);
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 1.5rem;
-    padding: 5.5rem 2rem 2rem;
-    transform: translateX(100%);
-    transition: transform var(--transition-smooth);
-    z-index: 70;
-    box-shadow: var(--shadow-lift);
-  }
-
-  .nav.is-open {
-    transform: translateX(0);
-  }
-
-  .nav a {
-    font-size: 1.1rem;
   }
 
   .hero-container {
@@ -1512,9 +1596,74 @@ h1.hero-eyebrow {
 }
 
 @media (max-width: 768px) {
+  section {
+    padding: 52px 0;
+  }
+
+  .page-intro {
+    padding: 32px 0 0;
+  }
+
+  .page-intro + section {
+    padding-top: 24px;
+  }
+
+  .subpage-first-section {
+    padding-top: 36px;
+  }
+
+  /* Reserve space below the footer so the fixed bottom tab bar and raised CTA never overlap content */
+  body.has-tab-bar {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Bottom tab bar replaces the header menu on phones */
+  .nav {
+    display: none;
+  }
+
+  /* Full-bleed horizontal scroll-snap strip within the 92% container (4/92 ≈ 4.35%) */
+  .mobile-strip {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.85rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 4.35%;
+    margin-inline: -4.35%;
+    margin-top: 1.5rem;
+    padding: 4px 4.35% 0.85rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .mobile-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* ~80% card width leaves the next card peeking at the right edge to signal scrollability */
+  .mobile-strip > * {
+    flex: 0 0 80%;
+    scroll-snap-align: start;
+    padding: 1.5rem;
+  }
+
+  .empathy-block {
+    margin-top: 1.75rem;
+    font-size: 1.12rem;
+  }
+
+  .steps-quote {
+    margin-top: 1.75rem;
+  }
+
+  .platforms-strip {
+    margin-top: 2rem;
+  }
+
   /* Compact hero so eyebrow, headline, and CTA stay above the fold on 390x844 phones */
   #hero {
-    padding: 20px 0 48px;
+    padding: 20px 0 44px;
   }
 
   .hero-container {
@@ -1574,71 +1723,131 @@ h1.hero-eyebrow {
     line-height: 1.45;
   }
 
-  /* Persistent mobile booking bar */
-  .mobile-cta-bar {
+  /* Fixed 5-slot mobile bottom navigation bar */
+  .mobile-tab-bar {
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
-    /* Sit below the mobile nav backdrop (60) and modals (100) so overlays always cover it */
+    /* Sit below booking modal (100) and lightbox (150) so overlays always cover it */
     z-index: 55;
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
-    background-color: rgba(250, 248, 245, 0.94);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: end;
+    padding: 0.35rem 0.25rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
+    background-color: rgba(250, 248, 245, 0.96);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-top: 1px solid var(--border);
     box-shadow: 0 -6px 24px rgba(34, 48, 43, 0.08);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateY(100%);
     transition: transform var(--transition-smooth), opacity var(--transition-smooth),
       visibility var(--transition-smooth);
   }
 
-  .mobile-cta-bar.is-visible {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateY(0);
+  .mobile-tab-bar.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(100%);
   }
 
-  .mobile-cta-primary,
-  .mobile-cta-tg {
-    min-height: 46px;
-    padding: 0.65rem 1rem;
-    font-size: 0.95rem;
+  .tab-bar-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 48px;
+    min-width: 44px;
+    padding: 0.2rem 0.15rem;
+    color: var(--muted);
+    font-family: var(--font-body);
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .tab-bar-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.45rem;
-    text-align: center;
+    width: 36px;
+    height: 26px;
+    border-radius: var(--radius-pill);
+    transition: background-color var(--transition-smooth), color var(--transition-smooth);
   }
 
-  .mobile-cta-primary {
-    flex: 1.35;
+  .tab-bar-icon svg {
+    width: 21px;
+    height: 21px;
   }
 
-  .mobile-cta-bar .mobile-cta-tg {
-    flex: 1;
-    background-color: var(--card);
+  .tab-bar-label {
+    font-size: clamp(0.625rem, 2.7vw, 0.7rem);
+    font-weight: 500;
+    line-height: 1.15;
+    white-space: nowrap;
   }
 
-  .mobile-cta-bar .cta-btn:hover {
-    transform: none;
+  .tab-bar-item[aria-current="page"] {
+    color: var(--pine);
   }
 
-  /* Lift floating controls above the bottom bar + home indicator */
+  .tab-bar-item[aria-current="page"] .tab-bar-icon {
+    background-color: var(--apricot-soft);
+    color: var(--pine);
+  }
+
+  .tab-bar-item[aria-current="page"] .tab-bar-label {
+    font-weight: 600;
+  }
+
+  /* Center raised primary CTA slot */
+  .tab-bar-cta {
+    justify-content: flex-end;
+    color: var(--pine);
+  }
+
+  .tab-bar-cta-circle {
+    width: 46px;
+    height: 46px;
+    margin-top: -18px;
+    border-radius: 50%;
+    background-color: var(--pine);
+    color: #fff;
+    border: 3px solid var(--paper);
+    box-shadow: 0 6px 18px rgba(53, 84, 74, 0.3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--transition-smooth), transform var(--transition-smooth);
+  }
+
+  .tab-bar-cta-circle svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .tab-bar-cta .tab-bar-label {
+    color: var(--pine);
+    font-weight: 600;
+  }
+
+  .tab-bar-cta:active .tab-bar-cta-circle {
+    background-color: var(--pine-deep);
+    transform: scale(0.95);
+  }
+
+  /* Hide floating scroll-top on phones — short pages + tab bar make it redundant and avoid overlap */
   .scroll-top {
-    bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
-    right: 1rem;
+    display: none;
   }
 
+  /* Lift form toast above the bottom tab bar + home indicator */
   .toast {
-    bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+    bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
   }
 
   /* Footer links: >=44px tap targets */
@@ -1728,7 +1937,7 @@ h1.hero-eyebrow {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mobile-cta-bar {
+  .mobile-tab-bar {
     transition: none;
     transform: none;
   }

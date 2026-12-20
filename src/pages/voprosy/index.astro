@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import BookingModal from '../../components/BookingModal.astro';
+import FaqSection from '../../components/sections/FaqSection.astro';
+import FinalCtaSection from '../../components/sections/FinalCtaSection.astro';
+import { faqLd } from '../../data/schema';
+
+const title = 'Частые вопросы — Анастасия Мацульская | Психолог, гештальт-терапевт';
+const description =
+  'Ответы на частые вопросы о консультациях психолога: как проходит первая встреча, сколько сессий нужно, эффективность онлайн-терапии, гештальт-подход и условия переноса.';
+---
+<BaseLayout title={title} description={description} canonical="https://matsulskaya.ru/voprosy/">
+  <Fragment slot="head">
+    <link rel="apple-touch-icon" href="/src/apple-touch-icon.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://matsulskaya.ru/voprosy/" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://matsulskaya.ru/src/main_opt.jpg" />
+    <meta property="og:locale" content="ru_RU" />
+
+    {/* FAQPage JSON-LD is emitted once on the site, on the dedicated full FAQ page */}
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(faqLd, null, 2)} />
+  </Fragment>
+
+  <Header />
+
+  <main>
+    <FaqSection mode="full" headingTag="h1" firstSection />
+    <FinalCtaSection />
+  </main>
+
+  <Footer />
+  <BookingModal />
+</BaseLayout>

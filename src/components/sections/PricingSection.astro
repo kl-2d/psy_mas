@@ -1,0 +1,61 @@
+---
+// Shared pricing section rendered solely from src/data/pricing.ts:
+// compact list on / (teaser) and full 2x2 cards on /ceny/ (full).
+import { tariffs } from '../../data/pricing';
+
+interface Props {
+  mode: 'teaser' | 'full';
+  headingTag?: 'h1' | 'h2';
+  shaded?: boolean;
+  firstSection?: boolean;
+}
+const { mode, headingTag = 'h2', shaded = false, firstSection = false } = Astro.props;
+const isFull = mode === 'full';
+const Heading = headingTag;
+---
+<section id="pricing" class:list={['fade-section', { 'section-shaded': shaded, 'subpage-first-section': firstSection }]}>
+  <div class="container">
+    <Heading>Форматы работы и стоимость</Heading>
+
+    {isFull ? (
+      <div class="grid-container">
+        {tariffs.map((t) => (
+          <div class={t.accent ? 'pricing-card accent-card' : 'pricing-card'}>
+            {t.badge && <div class="price-badge">{t.badge}</div>}
+            <div class="price-header">
+              <h3>{t.title}</h3>
+              <span class="price">{t.oldPrice && <><s class="price-old">{t.oldPrice}</s>{' '}</>}{t.price}</span>
+            </div>
+            <p class="format">{t.format}</p>
+            <p>{t.descItalic ? <em>{t.description}</em> : t.description}</p>
+            <button type="button" class={t.accent ? 'cta-btn small cta-trigger' : 'cta-btn small outline cta-trigger'}>Записаться</button>
+          </div>
+        ))}
+      </div>
+    ) : (
+      <ul class="pricing-compact-list">
+        {tariffs.map((t) => (
+          <li class:list={['pricing-compact-item', { 'is-accent': t.accent }]}>
+            <div class="pricing-compact-info">
+              <span class="pricing-compact-title">{t.title}</span>
+              <span class="pricing-compact-format">{t.format}</span>
+            </div>
+            <span class="price pricing-compact-price">
+              {t.oldPrice && <><s class="price-old">{t.oldPrice}</s>{' '}</>}
+              {t.price}
+            </span>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    <p class="pricing-note">Цены носят информационный характер и не являются публичной офертой. Стоимость и формат подтверждаются при записи.</p>
+
+    {!isFull && (
+      <div class="section-teaser-actions">
+        <button type="button" class="cta-btn cta-trigger">Записаться</button>
+        <a href="/ceny/" class="section-more-link">Все форматы и цены →</a>
+      </div>
+    )}
+  </div>
+</section>

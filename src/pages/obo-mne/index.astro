@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import BookingModal from '../../components/BookingModal.astro';
+import ApproachSection from '../../components/sections/ApproachSection.astro';
+import AboutSection from '../../components/sections/AboutSection.astro';
+import FinalCtaSection from '../../components/sections/FinalCtaSection.astro';
+
+const title = 'Обо мне и моя квалификация — Анастасия Мацульская | Психолог, гештальт-терапевт';
+const description =
+  'Анастасия Мацульская — практикующий психолог, гештальт-терапевт в Воронеже и онлайн. Гештальт-подход, дипломы и документы об образовании, опыт более 4 лет, границы компетенции.';
+---
+<BaseLayout title={title} description={description} canonical="https://matsulskaya.ru/obo-mne/">
+  <Fragment slot="head">
+    <link rel="apple-touch-icon" href="/src/apple-touch-icon.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://matsulskaya.ru/obo-mne/" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://matsulskaya.ru/src/main_opt.jpg" />
+    <meta property="og:locale" content="ru_RU" />
+  </Fragment>
+
+  <Header />
+
+  <main>
+    <section class="page-intro">
+      <div class="container">
+        <div class="approach-content">
+          <h1>Обо мне и моя квалификация</h1>
+        </div>
+      </div>
+    </section>
+
+    <ApproachSection />
+    <AboutSection mode="full" shaded />
+    <FinalCtaSection />
+  </main>
+
+  <Footer />
+  <BookingModal />
+</BaseLayout>
