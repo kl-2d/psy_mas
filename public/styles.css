@@ -2318,3 +2318,177 @@ h1.hero-eyebrow {
     text-align: center;
   }
 }
+
+/* ---------- trust line under booking CTAs ---------- */
+
+.trust-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  margin-top: 1.1rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* separator only on wide screens; phones stack facts and the reviews link (see media query) */
+.trust-line > * + *::before {
+  content: '·';
+  margin-right: 1.1rem;
+  margin-left: -0.55rem;
+  color: var(--apricot);
+}
+
+.trust-line a {
+  color: var(--pine);
+  text-decoration: underline;
+  text-decoration-color: var(--apricot);
+  text-underline-offset: 3px;
+}
+
+.trust-line--dark {
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: 1.4rem;
+}
+
+.trust-line--dark a {
+  color: #fff;
+}
+
+/* ---------- "Подойду ли я вам" ---------- */
+
+.fit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.fit-col {
+  background: #fff;
+  border-radius: 20px;
+  padding: 1.8rem 1.8rem 1.6rem;
+  border: 1px solid var(--paper-shade);
+}
+
+.fit-col h3 {
+  margin-bottom: 1rem;
+}
+
+.fit-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.fit-col li {
+  position: relative;
+  padding-left: 1.6rem;
+  margin-bottom: 0.7rem;
+  line-height: 1.55;
+}
+
+.fit-col--yes li::before,
+.fit-col--no li::before {
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+}
+
+.fit-col--yes li::before {
+  content: '✓';
+  color: var(--pine);
+}
+
+.fit-col--no li::before {
+  content: '—';
+  color: var(--apricot);
+}
+
+.fit-note {
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--paper-shade);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.fit-cta {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .fit-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .fit-col {
+    padding: 1.4rem 1.3rem 1.2rem;
+  }
+
+  .trust-line {
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.85rem;
+  }
+
+  .trust-line--dark {
+    align-items: center;
+  }
+
+  .trust-line > * + *::before {
+    content: none;
+  }
+}
+
+/* ---------- city landing (/geshtalt-terapevt-voronezh/) ---------- */
+
+.city-intro p {
+  max-width: 46rem;
+  margin-bottom: 1.5rem;
+}
+
+.city-block {
+  max-width: 52rem;
+}
+
+.city-block h2 + p,
+.city-block h2 + ul {
+  margin-top: 1.2rem;
+}
+
+.city-block p {
+  margin-bottom: 1rem;
+}
+
+.city-block h2:not(:first-child) {
+  margin-top: 2.6rem;
+}
+
+.city-facts {
+  list-style: none;
+  padding: 0;
+}
+
+.city-facts li {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--paper-shade);
+}
+
+.city-facts a,
+.city-more a {
+  color: var(--pine);
+  text-decoration: underline;
+  text-decoration-color: var(--apricot);
+  text-underline-offset: 3px;
+}
+
+.city-more {
+  margin-top: 1.5rem;
+}
+
+.city-intro h1 {
+  margin-bottom: 1rem;
+}

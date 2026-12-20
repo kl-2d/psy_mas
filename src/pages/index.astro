@@ -10,6 +10,8 @@ import PricingSection from '../components/sections/PricingSection.astro';
 import TestimonialsSection from '../components/sections/TestimonialsSection.astro';
 import FaqSection from '../components/sections/FaqSection.astro';
 import FinalCtaSection from '../components/sections/FinalCtaSection.astro';
+import FitSection from '../components/sections/FitSection.astro';
+import TrustLine from '../components/TrustLine.astro';
 import { professionalServiceLd, personLd } from '../data/schema';
 
 const title = 'Психолог в Воронеже — Анастасия Мацульская | Гештальт-терапевт, онлайн и очно';
@@ -36,7 +38,10 @@ const description =
     <meta property="og:title" content="Психолог в Воронеже — Анастасия Мацульская | Гештальт-терапевт" />
     <meta property="og:description"
       content="Бережная психологическая поддержка. Гештальт-терапия онлайн и очно в Воронеже. Первая консультация бесплатно." />
-    <meta property="og:image" content="https://matsulskaya.ru/src/main_opt.jpg" />
+    <meta property="og:image" content="https://matsulskaya.ru/og/home.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:locale" content="ru_RU" />
 
     {/* is:inline + set:html keeps the JSON-LD untouched by Astro; FAQPage JSON-LD lives on /voprosy/ */}
@@ -67,6 +72,7 @@ const description =
             <span class="trust-trigger">20 минут онлайн — чтобы понять,
               <strong>подходим ли мы друг другу</strong></span>
           </div>
+          <TrustLine />
         </div>
         <div class="hero-image">
           <svg class="hero-ring" viewBox="0 0 106 106" aria-hidden="true">
@@ -87,6 +93,7 @@ const description =
     <PricingSection mode="teaser" />
     <TestimonialsSection mobileStrip shaded />
     <FaqSection mode="teaser" />
+    <FitSection shaded />
     <FinalCtaSection />
   </main>
 

@@ -1,0 +1,14 @@
+---
+// Verifiable proof right under a booking CTA. Numbers come from the site's own "Опыт" bullet
+// and the public Psy-Chat profile (34 reviews, 5.0 on 2026-12-20) — update both together.
+interface Props {
+  /** Light text for dark bands (final CTA) */
+  onDark?: boolean;
+}
+const { onDark = false } = Astro.props;
+---
+<p class:list={['trust-line', { 'trust-line--dark': onDark }]}>
+  <span>Практика более 4&nbsp;лет · 250+ завершённых обращений</span>
+  <a href="https://psy-chat.ru/therapist/anastasija-maculskaja" target="_blank" rel="noopener noreferrer"
+>5,0&nbsp;★ на&nbsp;Psy-Chat · 34&nbsp;отзыва</a>
+</p>

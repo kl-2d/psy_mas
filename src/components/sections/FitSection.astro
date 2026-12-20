@@ -1,0 +1,37 @@
+---
+// "Подойду ли я вам" — lowers the "what if it's the wrong person" fear before booking.
+// Positive list mirrors ProblemsSection; negative list mirrors "Границы моей компетенции" in AboutSection.
+// No own CTA: FinalCtaSection always follows. DRAFT texts: the closing promise (referral to a colleague) awaits Настя's approval.
+interface Props {
+  shaded?: boolean;
+}
+const { shaded = false } = Astro.props;
+---
+<section id="fit" class:list={['fade-section', { 'section-shaded': shaded }]}>
+  <div class="container">
+    <h2>Подойду ли я вам</h2>
+    <div class="fit-grid">
+      <div class="fit-col fit-col--yes">
+        <h3>Скорее да, если</h3>
+        <ul>
+          <li>вы хотите разобраться в себе в своём темпе, без готовых советов;</li>
+          <li>вас беспокоят тревога, выгорание, самооценка, отношения или еда;</li>
+          <li>вам больше 14 лет — или вы пара;</li>
+          <li>вы говорите по-русски — в Воронеже или в любой стране.</li>
+        </ul>
+      </div>
+      <div class="fit-col fit-col--no">
+        <h3>Лучше к другому специалисту, если нужна помощь</h3>
+        <ul>
+          <li>ребёнку младше 14 лет;</li>
+          <li>при химической или нехимической зависимости;</li>
+          <li>при тяжёлом психиатрическом диагнозе.</li>
+        </ul>
+        <p class="fit-note">
+          Если на знакомстве станет понятно, что ваш запрос не мой, я скажу об этом честно
+          и подскажу, к какому специалисту обратиться.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

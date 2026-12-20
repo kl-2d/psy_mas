@@ -6,6 +6,7 @@ import BookingModal from '../../components/BookingModal.astro';
 import PricingSection from '../../components/sections/PricingSection.astro';
 import HowItWorksSection from '../../components/sections/HowItWorksSection.astro';
 import FinalCtaSection from '../../components/sections/FinalCtaSection.astro';
+import FitSection from '../../components/sections/FitSection.astro';
 
 const title = 'Форматы работы и стоимость — Анастасия Мацульская | Психолог в Воронеже и онлайн';
 const description =
@@ -20,7 +21,10 @@ const description =
     <meta property="og:url" content="https://matsulskaya.ru/ceny/" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="https://matsulskaya.ru/src/main_opt.jpg" />
+    <meta property="og:image" content="https://matsulskaya.ru/og/ceny.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:locale" content="ru_RU" />
   </Fragment>
 
@@ -29,6 +33,7 @@ const description =
   <main>
     <PricingSection mode="full" headingTag="h1" firstSection />
     <HowItWorksSection shaded />
+    <FitSection />
     <FinalCtaSection />
   </main>
 

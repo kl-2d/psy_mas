@@ -1,0 +1,117 @@
+---
+// Landing for "гештальт терапевт воронеж" / "гештальт воронеж" — the query the site already shows
+// for at ~#9 (Webmaster, Sep–Dec 2026). Built only from facts already on the site; prices from pricing.ts.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import BookingModal from '../../components/BookingModal.astro';
+import HowItWorksSection from '../../components/sections/HowItWorksSection.astro';
+import FitSection from '../../components/sections/FitSection.astro';
+import FinalCtaSection from '../../components/sections/FinalCtaSection.astro';
+import TrustLine from '../../components/TrustLine.astro';
+import { tariffs } from '../../data/pricing';
+
+const url = 'https://matsulskaya.ru/geshtalt-terapevt-voronezh/';
+const title = 'Гештальт-терапевт в Воронеже — Анастасия Мацульская | Очно и онлайн';
+const description =
+  'Гештальт-терапевт в Воронеже: очные встречи на ул. Платонова 25 / ул. Ключникова 6 и онлайн. Анастасия Мацульская, Московский Гештальт Институт. Первое знакомство 20 минут — бесплатно.';
+
+// Lookup by title so a price change in pricing.ts propagates here automatically
+const price = (t: string) => tariffs.find((x) => x.title === t)?.price ?? '';
+const inPerson = price('Индивидуальный личный приём');
+const online = price('Индивидуальная онлайн-консультация');
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: 'https://matsulskaya.ru/' },
+    { '@type': 'ListItem', position: 2, name: 'Гештальт-терапевт в Воронеже', item: url },
+  ],
+};
+---
+<BaseLayout title={title} description={description} canonical={url}>
+  <Fragment slot="head">
+    <link rel="apple-touch-icon" href="/src/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://matsulskaya.ru/og/geshtalt-terapevt-voronezh.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:locale" content="ru_RU" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbLd)} />
+  </Fragment>
+
+  <Header />
+
+  <main>
+    <section class="page-intro">
+      <div class="container">
+        <div class="approach-content city-intro">
+          <h1>Гештальт-терапевт в Воронеже</h1>
+          <p>
+            Я — Анастасия Мацульская, психолог и гештальт-терапевт. Принимаю очно в Воронеже и
+            онлайн. Гештальт-терапии учусь в Московском Гештальт Институте: первая ступень пройдена,
+            заканчиваю вторую. Работаю со взрослыми и подростками от 14 лет — индивидуально и с парами.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="cta-btn cta-trigger">Записаться на бесплатное знакомство</button>
+          </div>
+          <TrustLine />
+        </div>
+      </div>
+    </section>
+
+    <section class="fade-section section-shaded">
+      <div class="container city-block">
+        <h2>Что такое гештальт-терапия</h2>
+        <p>
+          Гештальт-терапия — направление психотерапии, которое фокусируется на осознавании
+          «здесь и сейчас». Мы исследуем ваши чувства, потребности и привычные способы реагировать,
+          чтобы вы могли делать более осознанные выборы в жизни.
+        </p>
+        <p>
+          Это не про советы и не про «как надо», а про совместное исследование: в безопасном контакте
+          становится видно то, что в одиночку заметить трудно. Темп задаёте вы.
+        </p>
+      </div>
+    </section>
+
+    <section class="fade-section">
+      <div class="container city-block">
+        <h2>Очные встречи в Воронеже</h2>
+        <ul class="city-facts">
+          <li>
+            <strong>Адрес:</strong>
+            <a href="https://yandex.ru/maps/?text=Воронеж%2C%20ул.%20Платонова%2025" target="_blank"
+              rel="noopener noreferrer">ул. Платонова 25</a>
+            /
+            <a href="https://yandex.ru/maps/?text=Воронеж%2C%20ул.%20Ключникова%206" target="_blank"
+              rel="noopener noreferrer">ул. Ключникова 6</a>
+          </li>
+          <li><strong>Длительность:</strong> 55 минут</li>
+          <li><strong>Стоимость:</strong> {inPerson}</li>
+          <li>Время встречи и детали, как добраться, согласуем при записи.</li>
+        </ul>
+
+        <h2>Онлайн — из Воронежа или любой другой страны</h2>
+        <ul class="city-facts">
+          <li><strong>Формат:</strong> видео или аудио, 55 минут</li>
+          <li><strong>Стоимость:</strong> {online}</li>
+          <li>Первое знакомство — 20 минут онлайн, бесплатно: чтобы понять, подходим ли мы друг другу.</li>
+        </ul>
+        <p class="city-more"><a href="/ceny/">Все форматы и цены →</a> &nbsp; <a href="/obo-mne/">Образование и документы →</a></p>
+      </div>
+    </section>
+
+    <HowItWorksSection shaded />
+    <FitSection />
+    <FinalCtaSection />
+  </main>
+
+  <Footer />
+  <BookingModal />
+</BaseLayout>

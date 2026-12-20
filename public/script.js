@@ -2,6 +2,37 @@
 // Counter "matsulskaya.ru — сайт психолога", created 2026-12-20 with 5 JS goals.
 const METRIKA_ID = 115222005;
 
+// Lead source: remembered once per tab session (first page + external referrer + UTM), so a
+// booking made three pages later still says where the visitor came from. sessionStorage only,
+// nothing persists after the tab closes; sent with the form as one short "source" string.
+const LEAD_SRC_KEY = 'lead_src';
+const rememberLeadSource = () => {
+    try {
+        if (sessionStorage.getItem(LEAD_SRC_KEY)) return;
+        const params = new URLSearchParams(location.search);
+        const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']
+            .map((k) => params.get(k)).filter(Boolean).join('/');
+        let ref = '';
+        if (document.referrer) {
+            const r = new URL(document.referrer);
+            if (r.host !== location.host) ref = r.host;
+        }
+        sessionStorage.setItem(LEAD_SRC_KEY, JSON.stringify({ landing: location.pathname, ref, utm }));
+    } catch (_) { /* storage disabled: source just stays empty */ }
+};
+rememberLeadSource();
+
+const leadSourceString = () => {
+    let s = {};
+    try { s = JSON.parse(sessionStorage.getItem(LEAD_SRC_KEY) || '{}'); } catch (_) { /* ignore */ }
+    return [
+        'вход: ' + (s.landing || '?'),
+        'откуда: ' + (s.ref || 'прямой заход'),
+        s.utm ? 'utm: ' + s.utm : '',
+        'заявка: ' + location.pathname,
+    ].filter(Boolean).join(' · ');
+};
+
 // Injects the standard Metrika loader only when a counter id is configured.
 const initMetrika = () => {
     if (!METRIKA_ID) return;
@@ -37,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
         el.addEventListener('click', () => trackGoal('tg_click')));
     document.querySelectorAll('a[href*="vk.com/"]').forEach(el =>
         el.addEventListener('click', () => trackGoal('vk_click')));
-    document.querySelectorAll('.platform-card').forEach(el =>
+    document.querySelectorAll('.platform-card, .trust-line a').forEach(el =>
         el.addEventListener('click', () => trackGoal('platform_click')));
 
     // 1. Плавная прокрутка для якорных ссылок
@@ -184,6 +215,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // to the Apps Script (sheet row + синичка Telegram pings) server-side.
             const bookingURL = '/api/booking.php';
             const formData = new FormData(contactForm);
+            formData.append('source', leadSourceString());
 
             fetch(bookingURL, { method: 'POST', body: formData })
                 .then((r) => {

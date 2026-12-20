@@ -49,6 +49,8 @@ $entry = [
     'message'  => mb_substr(trim((string)($_POST['message'] ?? '')), 0, 1000),
     'time'     => mb_substr(trim((string)($_POST['preferred_time'] ?? '')), 0, 120),
     'referral' => mb_substr(trim((string)($_POST['referral'] ?? '')), 0, 100),
+    // auto-collected by script.js: landing page, external referrer host, UTM, booking page
+    'source'   => mb_substr(trim((string)($_POST['source'] ?? '')), 0, 300),
     'consent'  => $consent,
     'ip'       => $_SERVER['REMOTE_ADDR'] ?? '',
     'ua'       => mb_substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 300),
@@ -75,6 +77,7 @@ if (!empty($config['notify_email'])) {
         . ($entry['message'] !== '' ? "Запрос: {$entry['message']}\n" : '')
         . ($entry['time'] !== '' ? "Удобное время: {$entry['time']}\n" : '')
         . ($entry['referral'] !== '' ? "Откуда: {$entry['referral']}\n" : '')
+        . ($entry['source'] !== '' ? "Источник (авто): {$entry['source']}\n" : '')
         . "Время заявки: " . date('d.m.Y H:i') . "\n";
     $subject = '=?UTF-8?B?' . base64_encode('Заявка с сайта — ' . $name) . '?=';
     $headers = "From: {$config['mail_from']}\r\n"
@@ -93,6 +96,7 @@ if (!empty($config['sheets_url'])) {
         'message'        => $entry['message'],
         'preferred_time' => $entry['time'],
         'referral'       => $entry['referral'],
+        'source'         => $entry['source'],
         'consent'        => $consent ? 'on' : '',
     ];
     // short timeout: the visitor must never wait on a slow upstream
