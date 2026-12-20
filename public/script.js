@@ -1,6 +1,6 @@
 // Yandex.Metrika counter id; null = analytics fully disabled (no requests made).
-// TODO(kostya): create a counter at metrika.yandex.ru and put its id here.
-const METRIKA_ID = null;
+// Counter "matsulskaya.ru — сайт психолога", created 2026-12-20 with 5 JS goals.
+const METRIKA_ID = 115222005;
 
 // Injects the standard Metrika loader only when a counter id is configured.
 const initMetrika = () => {
